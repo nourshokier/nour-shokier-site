@@ -495,6 +495,32 @@ footer h2{font-size:clamp(44px,5.8vw,96px);max-width:11ch;margin-bottom:38px}
   .svc h3{font-size:30px}
 }
 
+
+/* ---- mobile professional layout ---- */
+@media(max-width:900px){
+  html,body{overflow-x:hidden}
+  nav{padding:14px 16px}
+  .lang-toggle button{padding:7px 11px;font-size:12px}
+  .hero-bottom{max-width:60vw;padding:0 16px 20px}
+  .hero h1{font-size:11.5vw;line-height:1.02}
+  .hero-meta{font-size:10px;letter-spacing:.18em}
+  .cv-link{font-size:10.5px;padding:9px 12px;white-space:nowrap}
+  .hero-role{font-size:9px;padding:8px 11px;white-space:nowrap}
+  .hero-side p{font-size:13px;line-height:1.5;max-width:24ch}
+  .hero-clock{font-size:12px}
+  .hero-side .btn{font-size:12px;padding:13px 20px}
+  .about h2{font-size:10.5vw;line-height:1.05}
+  .about-row p{font-size:16px;line-height:1.6}
+  .sec-head h2{font-size:14vw}
+  .proj-meta{flex-wrap:wrap;gap:6px 14px}
+  .proj-meta span{white-space:normal}
+  .work .guide-char img,.about .guide-char img{height:40svh}
+  .bubble{font-size:19px}
+  .faq h2,footer h2{font-size:11vw}
+  .num-grid{gap:28px}
+}
+
+@media(max-width:900px){.char-anchor{height:min(52svh,470px)}}
 /* ---------- admin dashboard ---------- */
 body.admin-open{overflow:hidden}
 body.admin-open #cursor{display:none!important}
@@ -808,8 +834,8 @@ body.cursor-off #cursor{display:none!important}
 
 <div id="adminRoot" dir="rtl" lang="ar" aria-hidden="true"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1649,7 +1675,7 @@ if (window.gsap){
          1) character appears at the side  2) bubble types with scroll
          3) details appear one by one on the left */
       gsap.set(".char-stage",{x:dir*24+"vw",opacity:1,scale:.95,transformOrigin:"50% 100%"});
-      gsap.set(".hero-bubble",{opacity:0,y:24,top:"96px",right:"14px",left:"auto",width:"54vw",maxWidth:"54vw",fontSize:20});
+      gsap.set(".hero-bubble",{opacity:0,y:24,top:"30%",right:"14px",left:"auto",width:"54vw",maxWidth:"54vw",fontSize:20});
       gsap.set(".hero-bottom",{opacity:1,y:0,pointerEvents:"none"});
       var details = [".hero-meta",".hero h1",".cv-link",".hero-role",".hero-side p",".hero-clock",".hero-side .btn"];
       details.forEach(function(sel){ gsap.set(sel,{opacity:0,y:26}); });
