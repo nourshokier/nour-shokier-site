@@ -250,7 +250,10 @@ section{padding:clamp(84px,12vh,150px) var(--pad)}
 .about{background:linear-gradient(180deg,var(--red-deep),var(--deep2));color:#fff}
 .about h2{font-size:clamp(40px,5.6vw,92px);max-width:15ch;margin:34px 0 56px}
 .about h2 .dim{color:rgba(255,255,255,.38)}
-.about-row{display:grid;grid-template-columns:minmax(0,560px) auto;justify-content:space-between;align-items:end;gap:36px}
+.about-row{display:grid;grid-template-columns:minmax(0,620px) auto;justify-content:space-between;align-items:end;gap:36px}
+.about .guide{align-items:center}
+.about .guide-char img{height:min(76svh,780px);width:auto}
+.about .bubble{font-size:32px;max-width:430px;margin-bottom:0}
 .about-row p{font-size:clamp(18px,1.7vw,24px);line-height:1.5;font-weight:500;max-width:34ch}
 .about .skel{margin-top:26px;max-width:460px}
 
@@ -574,13 +577,12 @@ body.cursor-off #cursor{display:none!important}
   <div class="about-row">
     <div class="reveal">
       <p data-i18n="aboutP">A short paragraph about you — your experience, your style, and how you work with clients.</p>
-      <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="slot-note" style="margin:16px 0 30px" data-i18n="slotBio">Empty slot — add your bio</p>
+      <p class="slot-note" style="margin:26px 0 30px;font-size:14px" data-i18n="slotBio">Cairo, Egypt · Team Leader at WAMEED Agency</p>
       <a class="btn magnetic" href="#contact"><span data-i18n="moreAbout">More about me</span> <span class="arr">↗</span></a>
     </div>
     <div class="guide">
       <div class="bubble"><span class="bubble-text" data-i18n="bubbleAbout">Here you’ll get to know who I am, my experience, and how I work on every project — from the first idea to delivery.</span></div>
-      <div class="guide-char"><img class="char-guide-img" src="assets/char-guide.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+      <div class="guide-char"><img class="char-about-img" src="assets/char-upper.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
