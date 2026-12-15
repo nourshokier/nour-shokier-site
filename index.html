@@ -455,6 +455,29 @@ footer h2{font-size:clamp(44px,5.8vw,96px);max-width:11ch;margin-bottom:38px}
   footer h2{font-size:12vw}
 }
 
+
+/* ---- mobile: same layout as desktop, nothing overlapping ---- */
+@media(max-width:900px){
+  nav{padding:16px 18px}
+  .cv-pill{display:none}
+  .char-anchor{height:min(54svh,480px)}
+  .hero-bubble{top:96px;right:10px;max-width:50vw;font-size:20px;padding:14px 16px}
+  .hero-bottom{max-width:70vw;padding:0 18px 22px;gap:10px}
+  .hero h1{font-size:13.5vw}
+  .cv-row{display:flex;flex-wrap:wrap;gap:8px}
+  .cv-link{font-size:11px;padding:10px 13px}
+  .hero-role{font-size:9.5px;padding:9px 13px;letter-spacing:.12em}
+  .hero-side p{font-size:14px;line-height:1.45}
+  .hero-clock{margin:12px 0 10px;font-size:13px}
+  .about .guide{flex-direction:row;align-items:center;justify-content:space-between;margin-top:20px}
+  .about .bubble{max-width:54vw;font-size:20px;margin-bottom:8svh}
+  .about .guide-char img{height:44svh}
+  .work .guide{justify-content:space-between}
+  .work .bubble{max-width:54vw;font-size:20px;margin-bottom:8svh}
+  .work .guide-char img{height:44svh}
+  .sec-head h2{font-size:15vw}
+}
+
 /* ---------- admin dashboard ---------- */
 body.admin-open{overflow:hidden}
 body.admin-open #cursor{display:none!important}
@@ -1601,7 +1624,7 @@ if (window.gsap && !reduced){
       bubbleEl.classList.toggle("typing", p > 0 && p < 1);
     }
     renderType(0);
-    gsap.set(".char-stage",{x:dir*(mobile?-16:-30)+"vw",yPercent:mobile?2:2,scale:mobile?1.0:1.0,transformOrigin:"50% 100%"});
+    gsap.set(".char-stage",{x:dir*(mobile?-23:-30)+"vw",yPercent:mobile?2:2,scale:mobile?1.0:1.0,transformOrigin:"50% 100%"});
     gsap.set(".hero-bubble",{opacity:1,left:mobile?"auto":"31vw",top:mobile?"118px":"23%",width:mobile?"auto":"min(660px,54vw)",maxWidth:mobile?260:660,fontSize:mobile?24:40});
     if(!mobile) gsap.set(".hero-bottom",{width:"min(920px,63vw)",gridTemplateColumns:"1fr",gap:"18px"});
     gsap.set(".hero-bottom",{opacity:0,y:56,pointerEvents:"none"});
@@ -1616,7 +1639,7 @@ if (window.gsap && !reduced){
     });
     seq.to(type,{p:1,duration:1,ease:"none",onUpdate:function(){renderType(type.p);}},0)
        .to(".hero-bubble",{opacity:0,y:-46,scale:.96,duration:.24,ease:"power2.in"},1.0)
-       .to(".char-stage",{x:dir*(mobile?22:33)+"vw",yPercent:mobile?2:0,scale:mobile?0.96:0.95,duration:.8},1.02)
+       .to(".char-stage",{x:dir*(mobile?27:33)+"vw",yPercent:mobile?2:0,scale:mobile?0.96:0.95,duration:.8},1.02)
        .to("#charHeroImg",{opacity:0,duration:.45},1.25)
        .to("#charFullImg",{opacity:1,duration:.45},1.25)
        .to(".hero-ghost",{xPercent:dir*6,duration:.8},1.02)
