@@ -488,6 +488,13 @@ footer h2{font-size:clamp(44px,5.8vw,96px);max-width:11ch;margin-bottom:38px}
   .hero-side p{font-size:13.5px}
 }
 
+
+@media(max-width:900px){
+  .svc{grid-template-columns:40px 1fr;gap:14px}
+  .svc p,.svc .skel{grid-column:1/-1;max-width:none}
+  .svc h3{font-size:30px}
+}
+
 /* ---------- admin dashboard ---------- */
 body.admin-open{overflow:hidden}
 body.admin-open #cursor{display:none!important}
@@ -660,7 +667,7 @@ body.cursor-off #cursor{display:none!important}
   <h2 class="display reveal" data-i18n="aboutH2">Design that makes brands <span class="dim">impossible</span> to ignore.</h2>
   <div class="about-row">
     <div class="reveal">
-      <p data-i18n="aboutP">A short paragraph about you — your experience, your style, and how you work with clients.</p>
+      <p data-i18n="aboutP">7 years of design across branding, visual identity, social media campaigns, digital advertising, packaging and print — for food, fashion, medical, industrial and lifestyle brands.</p>
       <p class="slot-note" style="margin:26px 0 30px;font-size:14px" data-i18n="slotBio">Cairo, Egypt · Team Leader at WAMEED Agency</p>
       <a class="btn magnetic" href="#contact"><span data-i18n="moreAbout">More about me</span> <span class="arr">↗</span></a>
     </div>
@@ -881,7 +888,7 @@ try { /* drop old placeholder texts saved by earlier versions */
   ["en","ar"].forEach(function(L){
     var t = (CFG.texts || {})[L] || {};
     Object.keys(t).forEach(function(k){
-      if (typeof t[k] === "string" && /goes here|go right here|Empty slot|مكان فاضي|يتحط هنا|تتحط هنا|Your city|مدينتك/.test(t[k])) delete t[k];
+      if (typeof t[k] === "string" && /goes here|go right here|Empty slot|A short paragraph|Still curious|Add your contact|YOUR CLIENT|CLIENT NAME|مكان فاضي|يتحط هنا|تتحط هنا|Your city|مدينتك/.test(t[k])) delete t[k];
     });
   });
 } catch(e){}
@@ -1641,7 +1648,7 @@ if (window.gsap){
       /* mobile: section by section, nothing overlapping
          1) character appears at the side  2) bubble types with scroll
          3) details appear one by one on the left */
-      gsap.set(".char-stage",{x:dir*42+"vw",opacity:0,scale:.9,transformOrigin:"50% 100%"});
+      gsap.set(".char-stage",{x:dir*24+"vw",opacity:1,scale:.95,transformOrigin:"50% 100%"});
       gsap.set(".hero-bubble",{opacity:0,y:24,top:"96px",right:"14px",left:"auto",width:"54vw",maxWidth:"54vw",fontSize:20});
       gsap.set(".hero-bottom",{opacity:1,y:0,pointerEvents:"none"});
       var details = [".hero-meta",".hero h1",".cv-link",".hero-role",".hero-side p",".hero-clock",".hero-side .btn"];
@@ -1650,9 +1657,9 @@ if (window.gsap){
       var mseq = gsap.timeline({defaults:{ease:"power2.inOut"},
         scrollTrigger:{trigger:".hero",start:"top top",end:"+=340%",scrub:0.6,pin:true,anticipatePin:1,
           onUpdate:function(self){ gsap.set(".hero-bottom",{pointerEvents:self.progress>0.92?"auto":"none"}); }}});
-      mseq.to(".char-stage",{x:dir*24+"vw",opacity:1,duration:.55,ease:"power3.out"},0)
-        .to(".hero-bubble",{opacity:1,y:0,duration:.3,ease:"power3.out"},.6)
-        .to(mtype,{p:1,duration:1,ease:"none",onUpdate:function(){renderType(mtype.p);}},.75)
+      mseq.to(".char-stage",{scale:1,duration:.55,ease:"power3.out"},0)
+        .to(".hero-bubble",{opacity:1,y:0,duration:.3,ease:"power3.out"},.15)
+        .to(mtype,{p:1,duration:1,ease:"none",onUpdate:function(){renderType(mtype.p);}},.35)
         .to(".hero-bubble",{opacity:0,y:-34,duration:.3,ease:"power2.in"},1.95)
         .to(".char-stage",{x:dir*29+"vw",scale:.8,duration:.5},2.0)
         .to("#charHeroImg",{opacity:0,duration:.35},2.15)
