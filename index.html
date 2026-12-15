@@ -213,7 +213,7 @@ nav .btn{padding:13px 18px}
 html.js .bubble{opacity:0;transform:scale(.55) rotate(-4deg);pointer-events:none;transition:opacity .35s ease,transform .55s cubic-bezier(.34,1.56,.64,1)}
 html.js .bubble.bubble-in{opacity:1;transform:scale(1) rotate(0);pointer-events:auto}
 .bubble .bubble-ghost{visibility:hidden}
-#heroBubble .bubble-ghost{display:none}
+#heroBubble .bubble-ghost,#aboutBubble .bubble-ghost{display:none}
 .bubble-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){
   html.js .bubble{opacity:1;transform:none;pointer-events:auto}
@@ -591,7 +591,7 @@ body.cursor-off #cursor{display:none!important}
       <a class="btn magnetic" href="#contact"><span data-i18n="moreAbout">More about me</span> <span class="arr">↗</span></a>
     </div>
     <div class="guide">
-      <div class="bubble"><span class="bubble-text" data-i18n="bubbleAbout">Here you’ll get to know who I am, my experience, and how I work on every project — from the first idea to delivery.</span></div>
+      <div class="bubble" id="aboutBubble"><span class="bubble-text" data-i18n="bubbleAbout">Here you’ll get to know who I am, my experience, and how I work on every project — from the first idea to delivery.</span></div>
       <div class="guide-char"><img class="char-about-img" src="assets/char-upper.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
     </div>
   </div>
@@ -1463,7 +1463,7 @@ function initBubbles(){
     entries.forEach(function(entry){
       var st = entry.target._bubbleState;
       if (!st) return;
-      if (entry.target.id === "heroBubble") return; /* scroll sequence drives it */
+      if (entry.target.id === "heroBubble" || entry.target.id === "aboutBubble") return; /* scroll drives it */
       if (entry.intersectionRatio >= 0.35 && !st.active){
         bubbleType(st, 70);
       } else if (entry.intersectionRatio <= 0.08 && st.active){
@@ -1583,6 +1583,25 @@ if (window.gsap && !reduced){
        .fromTo(".hero h1 .line>span",{yPercent:115},{yPercent:0,duration:.5,stagger:.1,ease:"power4.out"},1.58)
        .fromTo("[data-hero]",{y:34,opacity:0},{y:0,opacity:1,duration:.45,stagger:.1,ease:"power3.out"},1.66)
        .to({},{duration:.25});
+  })();
+
+  /* about bubble types with scroll, like the hero */
+  (function(){
+    var el = document.getElementById("aboutBubble");
+    var st = el && el._bubbleState;
+    if (!st) return;
+    st.active = true; bubbleStop(st);
+    var type = {p:0};
+    function render(){
+      st.count = Math.round(type.p * st.parts.length);
+      st.done = type.p >= 1;
+      bubbleRender(st);
+      el.classList.add("bubble-in");
+      el.classList.toggle("typing", type.p > 0 && type.p < 1);
+    }
+    render();
+    gsap.to(type,{p:1,ease:"none",onUpdate:render,
+      scrollTrigger:{trigger:".about",start:"top 85%",end:"top 15%",scrub:0.5}});
   })();
 
   /* section reveals */
