@@ -1,0 +1,2270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<script>document.documentElement.className += " js";</script>
+<link rel="icon" id="faviconLink" href="data:,">
+<title>Nour Shokier — Senior Graphic Designer</title>
+<meta name="description" id="metaDesc" content="Portfolio of Nour Shokier, Senior Graphic Designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Anton&family=Archivo:wght@400;500;600;700;800&family=Bebas+Neue&family=Cairo:wght@400;600;700;900&family=Caveat:wght@700&family=Changa:wght@400;600;700;800&family=El+Messiri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;600;700;800;900&family=Playfair+Display:wght@500;700;800;900&family=Poppins:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d9040b; --red-deep:#b50008; --dark:#190404; --cream:#fff3e4; --ink:#1d0505;
+  --hero1:#e80d14; --deep2:#a80007; --work-bg:#190404; --svc-bg:#fff3e4; --faq-bg:#fff3e4;
+  --num-bg:#d9040b; --foot-bg:#190404; --bubble-bg:#ffffff;
+  --font-display-en:"Anton",sans-serif; --font-body-en:"Archivo",sans-serif;
+  --font-display-ar:"Cairo",sans-serif; --font-body-ar:"Cairo",sans-serif;
+  --font-script:"Caveat",cursive;
+  --pad:clamp(20px,5.5vw,84px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:var(--font-body-en),system-ui,sans-serif;background:var(--red);color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--dark);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;min-height:44px}
+img{display:block;max-width:100%}
+.display{font-family:var(--font-display-en);font-weight:400;text-transform:uppercase;line-height:.94;letter-spacing:.005em}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:16px 26px;border-radius:999px;transition:background .3s,color .3s;white-space:nowrap}
+.btn:hover{background:var(--dark);color:#fff}
+.btn .arr{transition:transform .3s}
+.btn:hover .arr{transform:translate(2px,-2px)}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.dark:hover{background:var(--red);color:#fff}
+
+/* cursor follower — replaces the native cursor on fine pointers */
+@media(hover:hover) and (pointer:fine){
+  *,*::before,*::after{cursor:none!important}
+}
+#cursor{position:fixed;left:0;top:0;width:34px;height:34px;pointer-events:none;z-index:400;opacity:0;transition:opacity .3s,width .32s cubic-bezier(.34,1.4,.5,1),height .32s cubic-bezier(.34,1.4,.5,1);will-change:transform}
+#cursor::before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;border:1px solid rgba(29,5,5,.14);box-shadow:0 6px 18px rgba(0,0,0,.22);transition:background .25s,border-color .25s}
+.cur-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.cur-eyes{display:flex;gap:6px;transition:transform .12s}
+.cur-eyes i{width:4.5px;height:7.5px;border-radius:999px;background:#141414;display:block;transition:width .25s,height .25s}
+.cur-mouth{width:0;height:0;background:#141414;border-radius:0 0 999px 999px;opacity:0;transition:width .25s,height .25s,opacity .2s}
+/* smile face over buttons, links and text */
+#cursor.smile{width:54px;height:54px}
+#cursor.smile .cur-eyes i{width:7px;height:3.5px}
+#cursor.smile .cur-mouth{width:15px;height:8px;opacity:1}
+/* small red face dot over FAQ questions */
+#cursor.faq{width:27px;height:27px}
+#cursor.faq::before{background:var(--red);border-color:transparent}
+#cursor.faq .cur-eyes{gap:4px}
+#cursor.faq .cur-eyes i{width:3.5px;height:5.5px}
+#cursor.faq .cur-mouth{width:9px;height:4.5px;opacity:1}
+/* big red fuzzy blob with VIEW over project cards */
+#cursor.view{width:94px;height:94px}
+#cursor.view::before{inset:-5px;background:var(--red);border-color:transparent;filter:url(#curFuzz)}
+#cursor.view .cur-face{gap:5px;padding-bottom:18px}
+#cursor.view .cur-eyes{gap:9px}
+#cursor.view .cur-eyes i{width:7px;height:12px}
+#cursor-label{position:absolute;left:0;right:0;bottom:21px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
+#cursor.view #cursor-label{opacity:1}
+[dir="rtl"] #cursor-label{letter-spacing:.02em}
+@media(hover:none){#cursor{display:none}}
+
+section,footer{position:relative}
+
+/* CV links + viewer */
+.cv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;max-width:680px}
+.cv-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:11px 16px;position:relative;background:rgba(25,4,4,.28);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.cv-link:hover{background:#fff;color:var(--ink);border-color:#fff}
+.cv-link svg{flex:none}
+.cv-link.dl{color:var(--cream);background:rgba(255,255,255,.14)}
+.cv-link.dl:hover{background:#fff;color:var(--ink)}
+.nav-cv{display:inline-flex!important;align-items:center;gap:7px}
+.nav-cv svg{flex:none}
+.cv-pill{display:none;align-items:center;gap:7px;white-space:nowrap;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;min-height:38px;transition:background .3s,color .3s}
+.cv-pill:hover{background:#fff;color:var(--ink)}
+.cv-pill svg{flex:none}
+@media(max-width:900px){.cv-pill{display:inline-flex}}
+.nav-break{display:none}
+@media(max-width:640px){
+  nav{flex-wrap:wrap;align-items:flex-start;padding-top:14px;padding-bottom:10px;row-gap:8px}
+  nav .logo{font-size:21px;padding-top:5px}
+  .nav-actions{flex:1;flex-wrap:wrap;justify-content:flex-end;row-gap:8px;column-gap:8px}
+  .cv-pill{padding:7px 11px;font-size:11px;letter-spacing:.08em;min-height:36px}
+  .nav-break{display:block;flex-basis:100%;height:0}
+  .hero .char-stage{margin-top:136px}
+  .hero .hero-bubble{top:148px}
+  [dir="rtl"] .hero .hero-bubble{top:148px}
+}
+body.cv-open{overflow:hidden}
+#cvModal{position:fixed;inset:0;z-index:380;display:none}
+#cvModal.open{display:block}
+.cv-scrim{position:absolute;inset:0;background:rgba(10,2,2,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cv-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,94vw);height:min(88svh,1100px);display:flex;flex-direction:column;background:#171212;border:1px solid rgba(255,255,255,.14);border-radius:20px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.cv-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff;flex-wrap:wrap}
+.cv-title{font-weight:800;font-size:15px;flex:1;min-width:110px}
+.cv-bar a{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);color:#fff;transition:background .3s,color .3s}
+.cv-bar a:hover{background:#fff;color:var(--ink)}
+.cv-bar a.dl{background:var(--red);border-color:var(--red)}
+.cv-bar a.dl:hover{background:#fff;color:var(--ink)}
+#cvClose{width:40px;height:40px;min-height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);color:#fff;display:grid;place-items:center;font-size:15px;flex:none;transition:background .3s,color .3s}
+#cvClose:hover{background:#fff;color:var(--ink)}
+#cvViewer{flex:1;width:100%;min-height:0;overflow-y:auto;overflow-x:hidden;background:#33302f;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#cvPages{display:flex;flex-direction:column;align-items:center;gap:18px;padding:20px 16px 28px}
+#cvPages canvas{display:block;width:100%;max-width:800px;height:auto;background:#fff;border-radius:4px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.cv-status{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;color:#fff;padding:56px 24px;min-height:100%}
+.cv-status p{font-size:15px;font-weight:600;line-height:1.65;max-width:42ch;color:rgba(255,255,255,.85)}
+.cv-status .cv-status-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cv-status .cv-status-actions[hidden]{display:none}
+.cv-status a{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border-radius:999px;background:var(--red);color:#fff}
+.cv-status a.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.45)}
+.cv-spinner{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.22);border-top-color:#fff;animation:cvSpin .8s linear infinite}
+@keyframes cvSpin{to{transform:rotate(360deg)}}
+@media(max-width:640px){
+  .cv-box{width:96vw;height:calc(92svh - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .cv-bar a{padding:8px 11px}
+}
+
+/* floating WhatsApp button */
+#waFloat{position:fixed;inset-inline-end:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:160;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 32px rgba(0,0,0,.32);transition:transform .3s cubic-bezier(.34,1.6,.5,1),background .3s;animation:waIn .6s cubic-bezier(.34,1.6,.5,1) .8s backwards}
+#waFloat:hover{transform:scale(1.1) rotate(6deg);background:#1ebe5b}
+#waFloat:active{transform:scale(.94)}
+#waFloat::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.65);animation:waPulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes waPulse{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.55);opacity:0}}
+@keyframes waIn{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#waFloat svg{width:30px;height:30px;fill:currentColor}
+.wa-tip{position:absolute;inset-inline-end:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(6px);background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+[dir="rtl"] .wa-tip{transform:translateY(-50%) translateX(-6px)}
+#waFloat:hover .wa-tip,#waFloat:focus-visible .wa-tip{opacity:1;transform:translateY(-50%) translateX(0)}
+body.admin-open #waFloat,body.cv-open #waFloat{display:none}
+
+/* richer hovers */
+.logo{display:inline-block;transition:transform .4s cubic-bezier(.34,1.8,.5,1)}
+.logo:hover{transform:rotate(2deg) scale(1.06)}
+.btn{transition:background .3s,color .3s,transform .18s}
+.btn:active{transform:scale(.96)}
+.icon-btn,.lang-toggle button{transition:background .3s,color .3s,transform .3s cubic-bezier(.34,1.8,.5,1)}
+.icon-btn:hover{transform:scale(1.12) rotate(-6deg)}
+.lang-toggle button:hover{transform:scale(1.08)}
+.proj-meta h3{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.project:hover .proj-meta h3{transform:translateX(10px)}
+[dir="rtl"] .project:hover .proj-meta h3{transform:translateX(-10px)}
+.proj-meta span{transition:color .35s}
+.project:hover .proj-meta span{color:#fff}
+.project .cover .slot-note{transition:letter-spacing .45s,opacity .35s}
+.project:hover .cover .slot-note{letter-spacing:.34em;opacity:.9}
+.stat .big{display:inline-block;transition:transform .45s cubic-bezier(.34,1.8,.5,1)}
+.stat:hover .big{transform:translateY(-6px) rotate(-2deg) scale(1.05)}
+.faq-q .display{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.faq-q:hover .display{transform:translateX(8px)}
+[dir="rtl"] .faq-q:hover .display{transform:translateX(-8px)}
+.giant{transition:transform .6s cubic-bezier(.34,1.6,.5,1)}
+.giant:hover{transform:rotate(-1deg) scale(1.02)}
+.cover{transform-style:preserve-3d;will-change:transform}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--pad);transition:background .4s,padding .4s,color .4s;color:#fff}
+nav.scrolled{background:rgba(25,4,4,.96);padding-top:14px;padding-bottom:14px}
+.logo{font-family:var(--font-script);font-size:clamp(24px,2.6vw,34px);font-weight:700;line-height:.9;transform:rotate(-3deg)}
+.logo small{display:block;font-family:var(--font-body-en);font-size:9px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;transform:rotate(3deg);margin-top:2px}
+.nav-links{display:flex;gap:clamp(18px,2.4vw,38px);white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.nav-links a{position:relative;padding:10px 2px}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:4px;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+nav .btn{padding:13px 18px}
+@media(max-width:1280px) and (min-width:901px){
+  nav{gap:14px;padding-left:28px;padding-right:28px}
+  .nav-links{gap:19px;font-size:11.5px;letter-spacing:.13em}
+  nav .btn{padding:12px 15px;font-size:11.5px}
+  .nav-actions{gap:9px}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 50% 0%,var(--hero1) 0%,var(--red) 45%,var(--red-deep) 100%);overflow:hidden;display:flex;flex-direction:column}
+.hero-ghost{position:absolute;top:13%;left:50%;transform:translateX(-50%);font-family:var(--font-display-en);font-size:clamp(120px,26vw,420px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);white-space:nowrap;pointer-events:none;user-select:none}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 1.7px);background-size:26px 26px;mask-image:radial-gradient(70% 60% at 50% 38%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(70% 60% at 50% 38%,#000 30%,transparent 78%);pointer-events:none}
+.char-stage{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-start;justify-content:center;padding-top:clamp(80px,9svh,110px);pointer-events:none}
+.char-anchor{position:relative;height:min(72svh,780px);aspect-ratio:611/1866}
+.char-fixed{position:absolute;inset:0}
+.char-fixed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+
+/* guide character + speech bubble */
+.guide{display:flex;align-items:flex-end;gap:16px;max-width:100%}
+.guide.flip{flex-direction:row-reverse}
+.guide-char{flex:none}
+.guide-char img{height:300px;width:auto}
+.guide.sm .guide-char img{height:240px}
+.bubble{position:relative;background:var(--bubble-bg);color:var(--ink);border-radius:22px;padding:16px 20px 18px;font-family:var(--font-script);font-size:27px;font-weight:700;line-height:1.18;max-width:300px;margin-bottom:150px;box-shadow:0 16px 34px rgba(0,0,0,.22);transform-origin:100% 100%}
+.guide.flip .bubble{transform-origin:0 100%}
+.guide.sm .bubble{margin-bottom:118px}
+.bubble::after{content:"";position:absolute;bottom:26px;right:-9px;width:20px;height:20px;background:var(--bubble-bg);transform:rotate(45deg);border-radius:4px}
+.guide.flip .bubble::after{right:auto;left:-9px}
+.hero-bubble::after{right:auto;left:-9px}
+.bubble .caret{display:inline-block;width:2px;height:.85em;background:var(--red);margin-inline-start:2px;margin-inline-end:-4px;vertical-align:-.08em;opacity:0}
+.bubble.typing .caret{opacity:1;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* bubbles stay hidden until their section arrives, then pop in and type out */
+html.js .bubble{opacity:0;transform:scale(.55) rotate(-4deg);pointer-events:none;transition:opacity .35s ease,transform .55s cubic-bezier(.34,1.56,.64,1)}
+html.js .bubble.bubble-in{opacity:1;transform:scale(1) rotate(0);pointer-events:auto}
+.bubble .bubble-ghost{visibility:hidden}
+.bubble-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+  html.js .bubble{opacity:1;transform:none;pointer-events:auto}
+}
+.svc-head{display:flex;align-items:flex-end;gap:clamp(24px,4vw,64px);flex-wrap:wrap}
+.num-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.foot-guide{margin-top:44px}
+.hero-bubble{position:absolute;z-index:4;left:calc(50% + clamp(70px,9vw,150px));top:17%;margin-bottom:0;max-width:320px}
+.hero-bubble::after{bottom:auto;top:34px}
+.hero-bottom{position:relative;z-index:3;margin-top:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end;padding:0 var(--pad) clamp(28px,4.5vh,52px)}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:18px}
+.hero h1{font-size:clamp(52px,7.6vw,124px)}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:block;will-change:transform}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px #fff}
+.hero-side{justify-self:end;max-width:380px;padding-bottom:6px}
+.hero-role{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 18px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
+.hero-role i{width:8px;height:8px;border-radius:50%;background:#7dff8a;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(125,255,138,.55)}50%{box-shadow:0 0 0 7px rgba(125,255,138,0)}}
+.hero-side p{font-size:clamp(16px,1.35vw,19px);line-height:1.55;font-weight:500}
+.hero-clock{margin:20px 0 16px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.08em;font-size:15px}
+.hero-clock b{color:rgba(255,255,255,.65);font-weight:600}
+.scroll-hint{position:absolute;right:var(--pad);top:50%;transform:rotate(90deg) translateX(50%);transform-origin:right;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.75);z-index:3}
+
+/* generic section */
+section{padding:clamp(84px,12vh,150px) var(--pad)}
+.reveal{opacity:0}
+.slot-note{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.55}
+.skel{display:grid;gap:10px}
+.skel i{display:block;height:14px;border-radius:99px;background:currentColor;opacity:.16}
+.skel i:nth-child(2){width:82%}.skel i:nth-child(3){width:58%}
+
+/* about */
+.about{background:linear-gradient(180deg,var(--red-deep),var(--deep2));color:#fff}
+.about h2{font-size:clamp(40px,5.6vw,92px);max-width:15ch;margin:34px 0 56px}
+.about h2 .dim{color:rgba(255,255,255,.38)}
+.about-row{display:grid;grid-template-columns:minmax(0,560px) auto;justify-content:space-between;align-items:end;gap:36px}
+.about-row p{font-size:clamp(18px,1.7vw,24px);line-height:1.5;font-weight:500;max-width:34ch}
+.about .skel{margin-top:26px;max-width:460px}
+
+/* work */
+.work{background:var(--work-bg);color:#fff}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:clamp(40px,6vh,72px)}
+.sec-head h2{font-size:clamp(44px,6vw,96px)}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px) clamp(20px,2.6vw,40px)}
+.project{display:block}
+.cover{position:relative;aspect-ratio:4/3.1;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#2b0d0d,#1d0606);border:1.5px dashed rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:border-color .35s,transform .5s cubic-bezier(.22,1,.36,1)}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 42%,rgba(217,4,11,.28),transparent 70%);opacity:0;transition:opacity .45s}
+.project:hover .cover{border-color:rgba(255,255,255,.65);transform:translateY(-6px)}
+.project:hover .cover::before{opacity:1}
+.cover .plus{width:62px;height:62px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:30px;font-weight:300;transition:transform .45s cubic-bezier(.22,1,.36,1),background .35s,color .35s;position:relative}
+.project:hover .plus{transform:rotate(90deg) scale(1.08);background:#fff;color:var(--ink)}
+.cover img.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover.has-img{border-style:solid}
+.cover .num{z-index:2;text-shadow:0 2px 10px rgba(0,0,0,.5);position:absolute;top:20px;left:24px;font-family:var(--font-display-en);font-size:20px;color:rgba(255,255,255,.4)}
+.proj-meta{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:22px}
+.proj-meta h3{font-size:clamp(24px,2.4vw,36px)}
+.proj-meta span{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap}
+.project .skel{margin-top:14px;max-width:420px}
+.project .skel i{height:11px}
+
+/* services */
+.services{background:var(--svc-bg);color:var(--ink)}
+.services h2{font-size:clamp(40px,5.6vw,92px);margin:30px 0 clamp(44px,7vh,80px);max-width:14ch}
+.svc{display:grid;grid-template-columns:90px 1fr minmax(0,440px);gap:28px;align-items:center;padding:clamp(26px,4vh,42px) 10px;border-top:1px solid rgba(29,5,5,.16);position:relative;overflow:hidden;transition:color .35s}
+.svc:last-child{border-bottom:1px solid rgba(29,5,5,.16)}
+.svc::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.svc:hover{color:#fff}
+.svc:hover::before{transform:scaleY(1)}
+.svc>*{position:relative;z-index:1}
+.svc .n{font-size:13px;font-weight:700;letter-spacing:.16em}
+.svc h3{font-size:clamp(28px,3.4vw,52px);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.svc:hover h3{transform:translateX(14px)}
+.svc .skel i{height:11px}
+
+/* marquee */
+.marquee{background:var(--dark);color:#fff;overflow:hidden;padding:26px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;align-items:center;gap:44px;padding-right:44px;will-change:transform}
+.marquee-track span{font-family:var(--font-display-en);font-size:clamp(44px,6vw,92px);text-transform:uppercase;line-height:1}
+.marquee-track svg{flex:none;color:var(--red)}
+
+/* numbers */
+.numbers{background:var(--num-bg);color:#fff}
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(40px,6vh,70px)}
+.stat{border-top:1px solid rgba(255,255,255,.35);padding-top:28px}
+.stat .big{font-family:var(--font-display-en);font-size:clamp(76px,9vw,150px);line-height:1}
+.stat .big sup{font-size:.45em}
+.stat p{margin-top:16px;font-size:17px;line-height:1.5;font-weight:500;max-width:26ch}
+.stat .skel{margin-top:18px;max-width:240px}
+.stat .skel i{height:11px}
+
+/* testimonial */
+.quote{background:linear-gradient(180deg,var(--deep2),var(--red-deep));color:#fff;text-align:center}
+.quote .mark{font-family:var(--font-display-en);font-size:64px;line-height:.6;color:rgba(255,255,255,.85)}
+.quote blockquote{font-size:clamp(34px,4.9vw,80px);max-width:19ch;margin:36px auto 40px}
+.quote blockquote .dim{color:rgba(255,255,255,.4)}
+.quote cite{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+
+/* faq */
+.faq{background:var(--faq-bg);color:var(--ink)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:clamp(36px,6vw,110px)}
+.faq h2{font-size:clamp(44px,5.4vw,88px);margin:28px 0 26px}
+.faq .intro{font-size:18px;line-height:1.55;max-width:32ch}
+.faq-item{border-top:1px solid rgba(29,5,5,.16)}
+.faq-item:last-child{border-bottom:1px solid rgba(29,5,5,.16)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:start;padding:28px 4px;color:var(--ink)}
+.faq-q .display{font-size:clamp(21px,2.3vw,34px)}
+.faq-q .ic{font-size:30px;font-weight:300;line-height:1;transition:transform .4s cubic-bezier(.22,1,.36,1);flex:none}
+.faq-item.open .ic{transform:rotate(45deg)}
+.faq-a{height:0;overflow:hidden}
+.faq-a>div{padding:0 4px 30px;max-width:56ch;font-size:16.5px;line-height:1.65;color:rgba(29,5,5,.75)}
+.faq-a .skel{margin-top:16px;max-width:380px}
+.faq-a .skel i{height:11px}
+
+/* footer */
+footer{background:var(--foot-bg);color:#fff;padding:clamp(84px,12vh,140px) var(--pad) 34px;overflow:hidden}
+.foot-top{display:grid;grid-template-columns:1.2fr .8fr;gap:48px}
+footer h2{font-size:clamp(44px,5.8vw,96px);max-width:11ch;margin-bottom:38px}
+.foot-cols{display:grid;grid-template-columns:repeat(3,auto);gap:clamp(28px,4vw,72px);justify-content:end}
+.foot-cols h4{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:20px}
+.foot-cols a,.foot-cols span{display:block;padding:7px 0;font-size:16.5px;font-weight:500;color:rgba(255,255,255,.85);transition:color .3s,transform .3s}
+.foot-cols a:hover{color:#fff;transform:translateX(5px)}
+.giant{font-family:var(--font-script);font-weight:700;color:var(--red);font-size:clamp(64px,12.5vw,220px);line-height:.95;text-align:center;transform:rotate(-2.5deg);margin:clamp(50px,9vh,110px) 0 clamp(30px,5vh,60px);white-space:nowrap;user-select:none}
+.foot-bar{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.12);padding-top:24px}
+.to-top{display:inline-flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:#fff;padding:8px 0}
+
+@media(min-width:901px) and (max-height:720px){
+  .char-stage{padding-top:72px}
+  .char-anchor{height:min(68svh,560px)}
+  .hero h1{font-size:clamp(48px,6vw,84px)}
+  .hero-bottom{padding-bottom:24px}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero-bottom{grid-template-columns:1fr;gap:22px;margin-top:20px}
+  .hero-side{justify-self:start}
+  .char-stage{position:relative;inset:auto;margin-top:92px;padding-top:0;justify-content:flex-start;padding-inline-start:7vw}
+  .char-anchor{height:min(46svh,420px)}
+  .hero-bubble{left:auto;right:14px;top:118px;max-width:min(52vw,260px);font-size:23px;padding:12px 16px 14px}
+  .guide-char img{height:210px}
+  .guide.sm .guide-char img{height:190px}
+  .bubble{font-size:23px;max-width:min(60vw,260px);margin-bottom:104px;padding:12px 16px 14px}
+  .guide.sm .bubble{margin-bottom:92px}
+  .hero-ghost{top:9%}
+  .giant{font-size:12vw}
+  .scroll-hint{display:none}
+  .about-row,.faq-grid,.foot-top{grid-template-columns:1fr}
+  .work-grid{grid-template-columns:1fr}
+  .svc{grid-template-columns:44px 1fr;gap:16px}
+  .svc .skel{grid-column:2}
+  .num-grid{grid-template-columns:1fr;gap:36px}
+  .foot-cols{justify-content:start;grid-template-columns:repeat(2,auto)}
+  .sec-head{align-items:flex-start;flex-direction:column}
+}
+
+/* 3D character stage */
+.char-shadow{position:absolute;left:11%;bottom:-4px;width:78%;height:30px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(70,0,0,.5),rgba(70,0,0,0) 70%);pointer-events:none}
+
+
+/* language toggle */
+.nav-actions{display:flex;align-items:center;gap:12px}
+.lang-toggle{display:flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;flex:none}
+.lang-toggle button{padding:8px 15px;font-size:12.5px;font-weight:700;min-height:38px;color:#fff;transition:background .3s,color .3s}
+.lang-toggle button.active{background:#fff;color:var(--ink)}
+
+
+/* RTL / Arabic */
+[dir="rtl"] body{font-family:var(--font-body-ar),var(--font-body-en),system-ui,sans-serif}
+[dir="rtl"] .display{font-family:var(--font-display-ar);font-weight:900;letter-spacing:0;text-transform:none;line-height:1.12}
+[dir="rtl"] .eyebrow,[dir="rtl"] .btn,[dir="rtl"] .slot-note,[dir="rtl"] .nav-links,[dir="rtl"] .hero-role,[dir="rtl"] .cv-link,[dir="rtl"] .cv-pill,[dir="rtl"] .cv-bar a{letter-spacing:.02em}
+[dir="rtl"] .bubble{font-family:var(--font-body-ar);font-size:20px;font-weight:700;line-height:1.55}
+[dir="rtl"] .hero-bubble{left:auto;right:calc(50% + clamp(70px,9vw,150px))}
+[dir="rtl"] .bubble::after{right:auto;left:-9px}
+[dir="rtl"] .guide.flip .bubble::after{left:auto;right:-9px}
+[dir="rtl"] .hero-bubble::after{left:auto;right:-9px}
+[dir="rtl"] .scroll-hint{right:auto;left:var(--pad)}
+[dir="rtl"] .svc:hover h3{transform:translateX(-14px)}
+[dir="rtl"] .foot-cols a:hover{transform:translateX(-5px)}
+[dir="rtl"] .char-stage{padding-left:0}
+[dir="rtl"] .logo,[dir="rtl"] .giant{font-family:var(--font-display-ar);font-weight:900}
+[dir="rtl"] .proj-meta span,[dir="rtl"] .foot-cols h4,[dir="rtl"] .quote cite,[dir="rtl"] .svc .n{letter-spacing:.02em}
+@media(max-width:900px){
+  nav .btn{display:none}
+  [dir="rtl"] .hero-bubble{left:14px;right:auto;top:118px;max-width:min(52vw,260px)}
+  [dir="rtl"] .char-stage{padding-right:7vw}
+}
+
+/* ---------- admin dashboard ---------- */
+body.admin-open{overflow:hidden}
+body.admin-open #cursor{display:none!important}
+@media(hover:hover) and (pointer:fine){
+  body.admin-open,body.admin-open *,body.admin-open *::before,body.admin-open *::after{cursor:auto!important}
+  body.cursor-off,body.cursor-off *,body.cursor-off *::before,body.cursor-off *::after{cursor:auto!important}
+}
+body.cursor-off #cursor{display:none!important}
+[dir="rtl"] .marquee-track span,[dir="rtl"] .stat .big,[dir="rtl"] .quote .mark,[dir="rtl"] .cover .num,[dir="rtl"] .hero-ghost{font-family:var(--font-display-ar)}
+#adminRoot{position:fixed;inset:0;z-index:500;display:none;font-family:"Cairo",system-ui,sans-serif}
+#adminRoot.open{display:block}
+#adminScrim{position:absolute;inset:0;background:rgba(10,2,2,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#adminPanel{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(560px,100vw);background:#171212;color:#f5ecec;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#adminRoot.preview #adminPanel{transform:translateX(calc(-100% + 54px))}
+[dir="rtl"] #adminRoot.preview #adminPanel{transform:translateX(calc(100% - 54px))}
+#adminRoot.preview #adminScrim{opacity:0;pointer-events:none}
+.ad-head{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ad-head h2{font-size:19px;font-weight:900;flex:1}
+.ad-head .ad-sub{font-size:11.5px;color:rgba(255,255,255,.55);font-weight:600}
+.ad-icon{width:40px;height:40px;min-height:40px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;font-size:17px;flex:none}
+.ad-icon:hover{background:var(--red)}
+.ad-tabs{display:flex;gap:8px;padding:12px 18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.08)}
+.ad-tabs::-webkit-scrollbar{display:none}
+.ad-tab{flex:none;padding:9px 16px;min-height:40px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);font-size:13.5px;font-weight:700;font-family:inherit}
+.ad-tab.active{background:var(--red);color:#fff}
+.ad-body{flex:1;overflow-y:auto;padding:18px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+.ad-pane{display:none}
+.ad-pane.active{display:block}
+.ad-note{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.6);background:rgba(255,255,255,.05);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.ad-field{margin-bottom:14px}
+.ad-field>label{display:block;font-size:13px;font-weight:800;margin-bottom:7px;color:rgba(255,255,255,.92)}
+.ad-field .hint{font-size:11.5px;color:rgba(255,255,255,.45);font-weight:600;margin-top:5px;line-height:1.6}
+.ad-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ad-duo .lang-tag{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.45);margin-bottom:5px;display:block}
+.ad-in,.ad-ta,.ad-sel{width:100%;background:#241b1b;border:1.5px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;padding:11px 13px;font-size:14.5px;font-family:inherit;outline:none;transition:border-color .25s}
+.ad-in:focus,.ad-ta:focus,.ad-sel:focus{border-color:var(--red)}
+.ad-ta{resize:vertical;min-height:64px;line-height:1.6}
+.ad-in[dir="ltr"],.ad-ta[dir="ltr"]{text-align:left}
+.ad-card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px;margin-bottom:14px}
+.ad-card>h3{font-size:15px;font-weight:900;margin-bottom:13px;display:flex;align-items:center;gap:8px}
+.ad-card>h3 .n{background:var(--red);color:#fff;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;flex:none}
+.ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;font-family:inherit;font-size:14px;font-weight:800;padding:12px 20px;border-radius:999px;min-height:46px;transition:background .25s,transform .15s}
+.ad-btn:hover{background:var(--red-deep)}
+.ad-btn:active{transform:scale(.97)}
+.ad-btn.ghost{background:rgba(255,255,255,.09);color:#fff}
+.ad-btn.ghost:hover{background:rgba(255,255,255,.18)}
+.ad-btn.danger{background:#3a0d0d;color:#ff8a8a}
+.ad-btn.danger.armed{background:#c00;color:#fff}
+.ad-btn.sm{padding:9px 16px;min-height:40px;font-size:13px}
+.ad-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ad-color{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.ad-color label{flex:1;font-size:13.5px;font-weight:700}
+.ad-color input[type="color"]{width:52px;height:40px;border:0;border-radius:10px;background:none;padding:0;flex:none}
+.ad-color .hex{width:96px;flex:none}
+.ad-color .hex input{padding:9px 10px;font-size:13px;text-align:center}
+.ad-switch{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.ad-switch .tx{flex:1}
+.ad-switch .tx b{display:block;font-size:14px}
+.ad-switch .tx span{font-size:12px;color:rgba(255,255,255,.5);line-height:1.6}
+.ad-tgl{position:relative;width:54px;height:30px;min-height:30px;border-radius:999px;background:rgba(255,255,255,.16);flex:none;transition:background .3s}
+.ad-tgl::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.34,1.6,.5,1)}
+.ad-tgl.on{background:var(--red)}
+.ad-tgl.on::after{transform:translateX(-24px)}
+[dir="ltr"] .ad-tgl.on::after{transform:translateX(24px)}
+.ad-range{width:100%;accent-color:var(--red);height:36px}
+.ad-fonts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.ad-font{background:#241b1b;border:2px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;text-align:start;color:#fff;font-family:inherit;transition:border-color .25s,transform .15s;min-height:0}
+.ad-font:hover{transform:translateY(-2px)}
+.ad-font.sel{border-color:var(--red);background:#2d1414}
+.ad-font .fname{font-size:11px;font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.55);display:block;margin-bottom:6px}
+.ad-font .fsample{font-size:21px;line-height:1.35;display:block}
+.ad-font .fsample.big{font-size:27px;font-weight:700}
+.ad-sec-t{font-size:16px;font-weight:900;margin:22px 0 12px}
+.ad-sec-t:first-child{margin-top:0}
+.logo img{height:46px;width:auto;max-width:190px;object-fit:contain}
+#logoImg[hidden]{display:none!important}
+.ad-tools{display:inline-flex;gap:6px;margin-inline-start:auto;flex:none}
+.ad-tool{width:34px;height:34px;min-height:34px;border-radius:10px;background:rgba(255,255,255,.09);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;font-family:inherit;padding:0 4px}
+.ad-tool:hover{background:rgba(255,255,255,.2)}
+.ad-tool.del{width:auto;padding:0 12px;background:#3a0d0d;color:#ff8a8a;font-size:12.5px}
+.ad-tool.del.armed{background:#c00;color:#fff}
+.ad-tool[disabled]{opacity:.3;pointer-events:none}
+.ad-head .ad-btn{padding:10px 18px;min-height:40px}
+.ad-favicon-prev{width:56px;height:56px;object-fit:contain;background:#241b1b;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px;margin-bottom:10px}
+.ad-thumb{width:100%;aspect-ratio:4/2.4;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#241b1b}
+.ad-gate{position:absolute;inset:0;display:grid;place-items:center;padding:20px}
+.ad-gate-card{background:#1d1515;border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:32px 28px;width:min(380px,100%);text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.ad-gate-card .lock{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:28px}
+.ad-gate-card h2{font-size:21px;font-weight:900;margin-bottom:8px}
+.ad-gate-card p{font-size:13.5px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:18px}
+.ad-err{color:#ff8a8a;font-size:13px;font-weight:700;min-height:20px;margin-top:10px}
+#adminToast{position:absolute;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline-start:50%;transform:translate(50%,16px);background:#fff;color:#1d0505;font-size:13.5px;font-weight:800;padding:11px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:5;white-space:nowrap}
+#adminToast.show{opacity:1;transform:translate(50%,0)}
+@media(max-width:640px){
+  .ad-duo{grid-template-columns:1fr}
+  .ad-fonts{grid-template-columns:1fr 1fr}
+  #adminRoot.preview #adminPanel{transform:translateX(calc(-100% + 46px))}
+  [dir="rtl"] #adminRoot.preview #adminPanel{transform:translateX(calc(100% - 46px))}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor" aria-hidden="true"><span class="cur-face"><span class="cur-eyes"><i></i><i></i></span><span class="cur-mouth"></span></span><span id="cursor-label"></span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="curFuzz" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter></defs></svg>
+
+<nav id="nav">
+  <a class="logo" id="logoLink" href="#top"><img id="logoImg" alt="Nour Shokier" hidden><span class="logo-text" data-i18n="logoMain">Nour</span><small class="logo-text" data-i18n="logoSub">Shokier</small></a>
+  <div class="nav-links" id="navLinks">
+    <span id="navDyn" style="display:contents"></span>
+    <a class="nav-cv cv-open-link" href="assets/Nour_Shokier-CV-2026.pdf" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span data-i18n="navCv">CV</span></a>
+    <a class="nav-cv pf-open-link" href="assets/NS-MINI_PORT.pdf" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span data-i18n="navPortfolio">Portfolio</span></a>
+  </div>
+  <div class="nav-actions">
+    <a class="cv-pill cv-open-link" href="assets/Nour_Shokier-CV-2026.pdf" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span data-i18n="navCv">CV</span></a>
+    <a class="cv-pill pf-open-link" href="assets/NS-MINI_PORT.pdf" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span data-i18n="navPortfolio">Portfolio</span></a>
+    <span class="nav-break" aria-hidden="true"></span>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="langEn" class="active">EN</button>
+      <button type="button" id="langAr">عربي</button>
+    </div>
+    <a class="btn magnetic" href="#contact"><span data-i18n="letsTalk">Let’s Talk</span> <span class="arr">↗</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-ghost" aria-hidden="true">NOUR</div>
+  <div class="char-stage">
+    <div class="char-anchor" id="charAnchor">
+      <div class="char-shadow" id="charShadow" aria-hidden="true"></div>
+      <div class="char-fixed">
+        <img id="charHeroImg" src="assets/char-front.png" alt="Full-body character of Nour Shokier" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </div>
+  <div class="bubble hero-bubble" id="heroBubble"><span class="bubble-text" data-i18n="bubbleHero">Welcome! I’m Nour Shokier, Senior Graphic Designer. Come on, let me show you my work, one piece at a time.</span></div>
+  <div class="scroll-hint" data-i18n="scrollHint">Scroll to explore</div>
+  <div class="hero-bottom">
+    <div>
+      <div class="hero-meta eyebrow" data-hero data-i18n="heroMeta">Your guide for today</div>
+      <h1 class="display" data-i18n="h1">
+        <span class="line"><span>Nour</span></span>
+        <span class="line"><span class="outline">Shokier</span></span>
+      </h1>
+      <div class="cv-row" data-hero>
+        <a class="cv-link cv-open-link" href="assets/Nour_Shokier-CV-2026.pdf" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="viewCv">View CV</span></a>
+        <a class="cv-link dl cv-download-link" href="assets/Nour_Shokier-CV-2026.pdf" download="Nour_Shokier-CV-2026.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg><span data-i18n="downloadCv">Download CV</span></a>
+        <a class="cv-link pf-open-link" href="assets/NS-MINI_PORT.pdf" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="viewPortfolio">View Portfolio</span></a>
+        <a class="cv-link dl pf-download-link" href="assets/NS-MINI_PORT.pdf" download="NS-MINI_PORT.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg><span data-i18n="downloadPortfolio">Download Portfolio</span></a>
+      </div>
+    </div>
+    <div class="hero-side" data-hero>
+      <span class="hero-role"><i></i><span data-i18n="role">Senior Graphic Designer</span></span>
+      <p data-i18n="intro">Your intro goes here — one or two lines about what you design and who you design it for.</p>
+      <div class="hero-clock"><b data-i18n="localTime">Local time</b>&nbsp;<span id="clock">00 : 00 : 00</span></div>
+      <a class="btn magnetic" href="#work"><span data-i18n="seeWork">See the work</span> <span class="arr">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <p class="eyebrow reveal" data-i18n="aboutEyebrow">About</p>
+  <h2 class="display reveal" data-i18n="aboutH2">Your headline <span class="dim">goes right here,</span> big and bold.</h2>
+  <div class="about-row">
+    <div class="reveal">
+      <p data-i18n="aboutP">A short paragraph about you — your experience, your style, and how you work with clients.</p>
+      <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="slot-note" style="margin:16px 0 30px" data-i18n="slotBio">Empty slot — add your bio</p>
+      <a class="btn magnetic" href="#contact"><span data-i18n="moreAbout">More about me</span> <span class="arr">↗</span></a>
+    </div>
+    <div class="guide">
+      <div class="bubble"><span class="bubble-text" data-i18n="bubbleAbout">Here you’ll get to know who I am, my experience, and how I work on every project — from the first idea to delivery.</span></div>
+      <div class="guide-char"><img class="char-guide-img" src="assets/char-guide.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="sec-head">
+    <div>
+      <h2 class="display reveal" data-i18n="workH2">Selected<br>Work</h2>
+      <a class="btn magnetic reveal" href="#contact" style="margin-top:30px"><span data-i18n="allProjects">All projects</span> <span class="arr">↗</span></a>
+    </div>
+    <div class="guide">
+      <div class="bubble"><span class="bubble-text" data-i18n="bubbleWork">These are selections from my work. Every project has an idea behind it, and every design is made to catch the eye and deliver the message.</span></div>
+      <div class="guide-char"><img class="char-guide-img" src="assets/char-guide.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <div class="work-grid" id="workGrid"></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="svc-head">
+    <div class="guide flip sm">
+      <div class="bubble"><span class="bubble-text" data-i18n="bubbleServices">These are the services I offer: brand identity, social media, and packaging. Pick what fits your project.</span></div>
+      <div class="guide-char"><img class="char-guide-img" src="assets/char-guide.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+    </div>
+    <div>
+      <p class="eyebrow reveal" data-i18n="svcEyebrow">What I do</p>
+      <h2 class="display reveal" style="margin-bottom:0" data-i18n="svcH2">Services, listed loud.</h2>
+    </div>
+  </div>
+  <div id="svcList" style="margin-top:clamp(40px,6vh,70px)"></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" dir="ltr" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- NUMBERS -->
+<section class="numbers" id="numbers">
+  <div class="num-head">
+    <p class="eyebrow reveal" data-i18n="numEyebrow">In numbers</p>
+    <div class="guide sm">
+      <div class="bubble"><span class="bubble-text" data-i18n="bubbleNumbers">Numbers that speak for me: projects delivered, clients I’ve worked with, and years of experience in the field.</span></div>
+      <div class="guide-char"><img class="char-guide-img" src="assets/char-guide.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <div class="num-grid" id="numGrid"></div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="quote" id="testimonial">
+  <div class="mark reveal">”</div>
+  <blockquote class="display reveal" data-i18n="quote">Your client’s words <span class="dim">go here —</span> big enough to feel.</blockquote>
+  <cite class="reveal" data-i18n="quoteCite">Client name — Role, Company</cite>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-grid">
+    <div>
+      <p class="eyebrow reveal" data-i18n="faqEyebrow">Good to know</p>
+      <h2 class="display reveal" data-i18n="faqH2">Questions,<br>answered.</h2>
+      <p class="intro reveal" data-i18n="faqIntro">Still curious? Add your contact note here and tell people how fast you reply.</p>
+      <div class="guide flip sm" style="margin-top:40px">
+        <div class="bubble"><span class="bubble-text" data-i18n="bubbleFaq">Got questions? Here you’ll find answers to the things people ask most before we start working together.</span></div>
+        <div class="guide-char"><img class="char-guide-img" src="assets/char-guide.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="foot-top">
+    <div>
+      <h2 class="display reveal" data-i18n="footH2">Got a project in mind?</h2>
+      <a class="btn magnetic reveal" id="startProjectBtn" href="mailto:"><span data-i18n="startProject">Start a project</span> <span class="arr">↗</span></a>
+      <p class="slot-note reveal" id="slotEmailNote" style="margin-top:18px;color:#fff" data-i18n="slotEmail">Empty slot — add your email</p>
+      <div class="guide flip sm foot-guide">
+        <div class="bubble"><span class="bubble-text" data-i18n="bubbleContact">Liked the work? Let’s talk! Send me a message and let’s start your next project together.</span></div>
+        <div class="guide-char"><img class="char-guide-img" src="assets/char-guide.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div class="foot-cols reveal">
+      <div>
+        <h4 data-i18n="footPages">Pages</h4>
+        <span id="footPagesLinks"></span>
+      </div>
+      <div>
+        <h4 data-i18n="footFollow">Follow</h4>
+        <span id="footSocials"></span>
+      </div>
+      <div>
+        <h4 data-i18n="footHello">Say hello</h4>
+        <span id="footEmail">your@email.com</span><span data-i18n="cityRemote">Your city &amp; remote</span>
+      </div>
+    </div>
+  </div>
+  <div class="giant" id="giant" data-i18n="giant">Nour Shokier</div>
+  <div class="foot-bar">
+    <span>© <span id="year"></span> <span data-i18n="rights">Nour Shokier. All rights reserved.</span></span>
+    <a class="to-top" href="#admin" style="opacity:.55">لوحة التحكم</a>
+    <button class="to-top" id="toTop"><span data-i18n="backTop">Back to top</span> ↑</button>
+  </div>
+</footer>
+
+
+<div id="cvModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="CV">
+  <div class="cv-scrim"></div>
+  <div class="cv-box">
+    <div class="cv-bar">
+      <span class="cv-title" id="cvTitleEl">Curriculum Vitae</span>
+      <a id="cvOpenTab" href="assets/Nour_Shokier-CV-2026.pdf" target="_blank" rel="noopener"><span data-i18n="cvOpenTab">Open in new tab</span> <span aria-hidden="true">&#8599;</span></a>
+      <a class="dl" id="cvDlLink" href="assets/Nour_Shokier-CV-2026.pdf" download="Nour_Shokier-CV-2026.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg><span id="cvDlLabel">Download CV</span></a>
+      <button type="button" id="cvClose" aria-label="Close">&#10005;</button>
+    </div>
+    <div id="cvViewer" role="document" aria-label="CV">
+      <div class="cv-status" id="cvStatus">
+        <div class="cv-spinner" aria-hidden="true"></div>
+        <p id="cvStatusText">Loading…</p>
+        <div class="cv-status-actions" id="cvStatusActions" hidden>
+          <a id="cvStatusOpen" href="assets/Nour_Shokier-CV-2026.pdf" target="_blank" rel="noopener"><span data-i18n="cvOpenTab">Open in new tab</span> <span aria-hidden="true">&#8599;</span></a>
+          <a class="ghost" id="cvStatusDl" href="assets/Nour_Shokier-CV-2026.pdf" download="Nour_Shokier-CV-2026.pdf"><span id="cvStatusDlLabel">Download CV</span></a>
+        </div>
+      </div>
+      <div id="cvPages"></div>
+    </div>
+  </div>
+</div>
+
+<a id="waFloat" href="https://wa.me/201129887675" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="wa-tip" data-i18n="waTip">Chat on WhatsApp</span></a>
+
+<div id="adminRoot" dir="rtl" lang="ar" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* ---------- site config (dashboard-editable, saved on this device) ---------- */
+var CFG_KEY = "nour-site-config-v1";
+function cfgDefaults(){
+  return {
+    passwordHash: "pbkdf2$600000$UfjCsMF+NpxBCMY/Pn4DWQ==$legKiWc2MmGXHjOgvDnmtWb2qjAkH8VQ82K+qCIW1nk=",
+    texts: { en:{}, ar:{} },
+    colors: { red:"#d9040b", redDeep:"#b50008", dark:"#190404", cream:"#fff3e4", ink:"#1d0505",
+      hero1:"#e80d14", deep2:"#a80007", workBg:"#190404", svcBg:"#fff3e4", faqBg:"#fff3e4",
+      numBg:"#d9040b", footBg:"#190404", bubbleBg:"#ffffff" },
+    fonts: { displayEn:"Anton", bodyEn:"Archivo", displayAr:"Cairo", bodyAr:"Cairo", script:"Caveat" },
+    projects: [1,2,3,4].map(function(i){ return {
+      titleEn:"Project 0"+i, titleAr:"مشروع 0"+i,
+      catEn:"Category · Year", catAr:"التصنيف · السنة", img:"", link:"" }; }),
+    services: [
+      {titleEn:"Brand Identity",titleAr:"هوية بصرية",descEn:"",descAr:""},
+      {titleEn:"Social Media",titleAr:"سوشيال ميديا",descEn:"",descAr:""},
+      {titleEn:"Packaging",titleAr:"باكدجينج",descEn:"",descAr:""},
+      {titleEn:"Print & Editorial",titleAr:"مطبوعات وتحرير",descEn:"",descAr:""}],
+    stats: [
+      {value:0,labelEn:"Years of experience",labelAr:"سنين خبرة",suffix:"+"},
+      {value:0,labelEn:"Projects delivered",labelAr:"مشروع اتنفذ",suffix:"+"},
+      {value:0,labelEn:"Happy clients",labelAr:"عميل سعيد",suffix:"+"}],
+    faqs: [
+      {qEn:"How long does a project take?",qAr:"المشروع بياخد وقت قد إيه؟",aEn:"Your answer goes here.",aAr:"إجابتك تتحط هنا."},
+      {qEn:"How much does it cost?",qAr:"التكلفة كام؟",aEn:"Your answer goes here.",aAr:"إجابتك تتحط هنا."},
+      {qEn:"What do you need from me to start?",qAr:"محتاج مني إيه عشان نبدأ؟",aEn:"Your answer goes here.",aAr:"إجابتك تتحط هنا."},
+      {qEn:"What do I get at the end?",qAr:"هستلم إيه في الآخر؟",aEn:"Your answer goes here.",aAr:"إجابتك تتحط هنا."}],
+    marqueeEn:"Brand Identity, Social Media, Packaging, Typography, Art Direction, Motion",
+    marqueeAr:"هوية بصرية, سوشيال ميديا, باكدجينج, تيبوغرافي, إخراج فني, موشن",
+    contact: { email:"", behance:"", instagram:"", linkedin:"", whatsapp:"https://wa.me/201129887675" },
+    site: { titleEn:"Nour Shokier — Senior Graphic Designer", titleAr:"نور شُقير — سينيور جرافيك ديزاينر",
+      descEn:"Portfolio of Nour Shokier, Senior Graphic Designer.", descAr:"بورتفوليو نور شُقير، سينيور جرافيك ديزاينر.", favicon:"" },
+    logo: { img:"", alt:"Nour Shokier" },
+    sections: { hero:true, about:true, work:true, services:true, marquee:true, numbers:true,
+      testimonial:true, faq:true, contact:true, whatsappFloat:true },
+    navLinks: [
+      {labelEn:"Work",labelAr:"الشغل",href:"#work",show:true},
+      {labelEn:"About",labelAr:"عني",href:"#about",show:true},
+      {labelEn:"Services",labelAr:"الخدمات",href:"#services",show:true},
+      {labelEn:"FAQ",labelAr:"الأسئلة",href:"#faq",show:true}],
+    socials: [
+      {label:"Behance",url:"",show:true},
+      {label:"Instagram",url:"",show:true},
+      {label:"LinkedIn",url:"",show:true},
+      {label:"WhatsApp",url:"https://wa.me/201129887675",show:true}],
+    character: { hero:"", guide:"" },
+    cv: { url:"", name:"" },
+    portfolio: { url:"", name:"" },
+    settings: { cursorOn:true, defaultLang:"" }
+  };
+}
+function cfgMerge(base, over){
+  if (!over || typeof over !== "object") return base;
+  Object.keys(base).forEach(function(k){
+    if (over[k] === undefined) return;
+    if (Array.isArray(base[k])) { if (Array.isArray(over[k])) base[k] = over[k]; }
+    else if (base[k] && typeof base[k] === "object") cfgMerge(base[k], over[k]);
+    else base[k] = over[k];
+  });
+  return base;
+}
+var CFG = cfgDefaults();
+try {
+  var savedCfg = localStorage.getItem(CFG_KEY);
+  if (savedCfg) CFG = cfgMerge(cfgDefaults(), JSON.parse(savedCfg));
+} catch(e){}
+try { /* legacy saved social fields move into the editable socials list */
+  var ct0 = CFG.contact || {};
+  [["Behance",ct0.behance],["Instagram",ct0.instagram],["LinkedIn",ct0.linkedin],["WhatsApp",ct0.whatsapp]]
+  .forEach(function(pair){
+    if (!pair[1]) return;
+    var hit = (CFG.socials || []).filter(function(x){
+      return String(x.label||"").toLowerCase() === pair[0].toLowerCase(); })[0];
+    if (hit && !hit.url) hit.url = pair[1];
+  });
+} catch(e){}
+var cfgSaveTimer = null;
+function saveCfgNow(){
+  clearTimeout(cfgSaveTimer);
+  try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); return true; }
+  catch(e){ if (window.__adminToast) window.__adminToast("المساحة ممتلئة — صغّر حجم الصور"); return false; }
+}
+function saveCfg(){
+  clearTimeout(cfgSaveTimer);
+  cfgSaveTimer = setTimeout(function(){
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); }
+    catch(e){ if (window.__adminToast) window.__adminToast("المساحة ممتلئة — صغّر حجم الصور"); }
+  }, 250);
+}
+function esc(v){
+  return String(v == null ? "" : v)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+function curLang(){ return (typeof lang !== "undefined" && lang) ? lang : "en"; }
+function applySiteMeta(){
+  var st = CFG.site || {}, L = curLang();
+  document.title = (L === "ar" ? st.titleAr : st.titleEn)
+    || (L === "ar" ? "نور شُقير — سينيور جرافيك ديزاينر" : "Nour Shokier — Senior Graphic Designer");
+  var md = document.getElementById("metaDesc");
+  if (md) md.setAttribute("content", (L === "ar" ? st.descAr : st.descEn) || "");
+  var fv = document.getElementById("faviconLink");
+  if (fv) fv.href = st.favicon || "data:,";
+}
+function applyLogo(){
+  var img = document.getElementById("logoImg");
+  var has = !!(CFG.logo && CFG.logo.img);
+  if (img){
+    if (has) img.src = CFG.logo.img;
+    img.hidden = !has;
+    img.alt = (CFG.logo && CFG.logo.alt) || "Nour Shokier";
+  }
+  document.querySelectorAll(".logo-text").forEach(function(el){
+    el.style.display = has ? "none" : "";
+  });
+  var link = document.getElementById("logoLink");
+  if (link) link.setAttribute("aria-label", (CFG.logo && CFG.logo.alt) || "Nour Shokier");
+}
+function applySections(){
+  var sec = CFG.sections || {};
+  [["hero","#top"],["about","#about"],["work","#work"],["services","#services"],
+   ["marquee",".marquee"],["numbers","#numbers"],["testimonial","#testimonial"],
+   ["faq","#faq"],["contact","#contact"],["whatsappFloat","#waFloat"]].forEach(function(pair){
+    var el = document.querySelector(pair[1]);
+    if (el) el.style.display = sec[pair[0]] === false ? "none" : "";
+  });
+}
+function navAnchor(item){
+  var href = item.href || "#top";
+  var ext = /^https?:\/\//.test(href) ? ' target="_blank" rel="noopener"' : "";
+  var label = curLang() === "ar" ? (item.labelAr || item.labelEn || "") : (item.labelEn || item.labelAr || "");
+  return '<a href="'+esc(href)+'"'+ext+' data-en="'+esc(item.labelEn||"")+'" data-ar="'+esc(item.labelAr||"")+'">'+esc(label)+'</a>';
+}
+function renderNav(){
+  var items = (CFG.navLinks || []).filter(function(x){ return x.show !== false; });
+  var dyn = document.getElementById("navDyn");
+  if (dyn) dyn.innerHTML = items.map(navAnchor).join("");
+  var foot = document.getElementById("footPagesLinks");
+  if (foot){
+    var home = (typeof STR !== "undefined" && STR[curLang()]) ? STR[curLang()].footHome : "Home";
+    foot.innerHTML = '<a href="#top" data-i18n="footHome">'+esc(home)+'</a>' + items.map(navAnchor).join("");
+  }
+}
+function renderSocials(){
+  var box = document.getElementById("footSocials");
+  if (!box) return;
+  box.innerHTML = (CFG.socials || []).filter(function(x){ return x.show !== false; }).map(function(x){
+    var url = (x.url || "").trim();
+    var ext = /^https?:\/\//.test(url) ? ' target="_blank" rel="noopener"' : "";
+    return '<a href="'+esc(url || "#contact")+'"'+ext+'>'+esc(x.label || "")+'</a>';
+  }).join("");
+}
+function applyVisualCfg(){
+  var r = document.documentElement.style, c = CFG.colors, f = CFG.fonts;
+  r.setProperty("--red", c.red); r.setProperty("--red-deep", c.redDeep);
+  r.setProperty("--dark", c.dark); r.setProperty("--cream", c.cream);
+  r.setProperty("--ink", c.ink); r.setProperty("--hero1", c.hero1);
+  r.setProperty("--deep2", c.deep2); r.setProperty("--work-bg", c.workBg);
+  r.setProperty("--svc-bg", c.svcBg); r.setProperty("--faq-bg", c.faqBg);
+  r.setProperty("--num-bg", c.numBg); r.setProperty("--foot-bg", c.footBg);
+  r.setProperty("--bubble-bg", c.bubbleBg);
+  r.setProperty("--font-display-en", '"'+f.displayEn+'",sans-serif');
+  r.setProperty("--font-body-en", '"'+f.bodyEn+'",sans-serif');
+  r.setProperty("--font-display-ar", '"'+f.displayAr+'",sans-serif');
+  r.setProperty("--font-body-ar", '"'+f.bodyAr+'",sans-serif');
+  r.setProperty("--font-script", '"'+f.script+'",cursive');
+  document.body.classList.toggle("cursor-off", !CFG.settings.cursorOn);
+  var heroImg = document.getElementById("charHeroImg");
+  if (heroImg) heroImg.src = CFG.character.hero || "assets/char-front.png";
+  document.querySelectorAll(".char-guide-img").forEach(function(im){
+    im.src = CFG.character.guide || "assets/char-guide.png";
+  });
+  var ct = CFG.contact;
+  var fe = document.getElementById("footEmail");
+  if (fe) fe.textContent = ct.email || "your@email.com";
+  var sb = document.getElementById("startProjectBtn");
+  if (sb) sb.href = ct.email ? "mailto:"+ct.email : "mailto:";
+  var note = document.getElementById("slotEmailNote");
+  if (note) note.style.display = ct.email ? "none" : "";
+  var waSocial = (CFG.socials || []).filter(function(x){
+    return /whatsapp/i.test(x.label||"") || /wa\.me/.test(x.url||""); })[0];
+  var waUrl = (waSocial && waSocial.url) || ct.whatsapp || "https://wa.me/201129887675";
+  var waFloat = document.getElementById("waFloat");
+  if (waFloat) waFloat.href = waUrl;
+  renderNav(); renderSocials(); applySections(); applyLogo(); applySiteMeta();
+  var cvu = cvUrl(), cvn = cvName();
+  document.querySelectorAll(".cv-open-link").forEach(function(a){ a.href = cvu; });
+  document.querySelectorAll(".cv-download-link").forEach(function(a){
+    a.href = cvu; a.setAttribute("download", cvn);
+  });
+  var pfu = pfUrl(), pfn = pfName();
+  document.querySelectorAll(".pf-open-link").forEach(function(a){ a.href = pfu; });
+  document.querySelectorAll(".pf-download-link").forEach(function(a){
+    a.href = pfu; a.setAttribute("download", pfn);
+  });
+  syncDocModal();
+}
+
+/* ---------- CV + Portfolio viewer (hero + header open it; dashboard can replace either file) ---------- */
+function cvUrl(){ return (((CFG.cv && CFG.cv.url) || "assets/Nour_Shokier-CV-2026.pdf") + "").split("Shoukier").join("Shokier"); }
+function cvName(){ return (((CFG.cv && CFG.cv.name) || "Nour_Shokier-CV-2026.pdf") + "").split("Shoukier").join("Shokier"); }
+function pfUrl(){ return (CFG.portfolio && CFG.portfolio.url) || "assets/NS-MINI_PORT.pdf"; }
+function pfName(){ return (CFG.portfolio && CFG.portfolio.name) || "NS-MINI_PORT.pdf"; }
+function docUrl(kind){ return kind === "portfolio" ? pfUrl() : cvUrl(); }
+function docName(kind){ return kind === "portfolio" ? pfName() : cvName(); }
+var cvModal = document.getElementById("cvModal");
+var cvViewer = document.getElementById("cvViewer");
+var currentDoc = "cv";
+function syncDocModal(){
+  var isPf = currentDoc === "portfolio";
+  var L = (typeof lang !== "undefined" && lang) ? lang : "en";
+  var dict = (typeof STR !== "undefined" && STR && STR[L]) ? STR[L] : null;
+  var title = dict ? (isPf ? dict.pfTitle : dict.cvTitle) : (isPf ? "Portfolio" : "Curriculum Vitae");
+  var dlLabel = dict ? (isPf ? dict.downloadPortfolio : dict.downloadCv) : (isPf ? "Download Portfolio" : "Download CV");
+  var t = document.getElementById("cvTitleEl"); if (t) t.textContent = title;
+  var dl = document.getElementById("cvDlLabel"); if (dl) dl.textContent = dlLabel;
+  var tab = document.getElementById("cvOpenTab"); if (tab) tab.href = docUrl(currentDoc);
+  var link = document.getElementById("cvDlLink");
+  if (link){ link.href = docUrl(currentDoc); link.setAttribute("download", docName(currentDoc)); }
+  if (cvModal) cvModal.setAttribute("aria-label", title);
+  if (cvViewer) cvViewer.setAttribute("aria-label", title);
+  var so = document.getElementById("cvStatusOpen"); if (so) so.href = docUrl(currentDoc);
+  var sd = document.getElementById("cvStatusDl");
+  if (sd){ sd.href = docUrl(currentDoc); sd.setAttribute("download", docName(currentDoc)); }
+  var sdl = document.getElementById("cvStatusDlLabel"); if (sdl) sdl.textContent = dlLabel;
+}
+/* The browser's built-in PDF plugin is blocked inside the sandboxed page
+   frame (blank white viewer), so pages are rendered with PDF.js instead. */
+var pdfLibPromise = null;
+function loadPdfLib(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (pdfLibPromise) return pdfLibPromise;
+  pdfLibPromise = new Promise(function(resolve, reject){
+    function trySrc(src, worker, next){
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = function(){
+        if (window.pdfjsLib){
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = worker;
+          resolve(window.pdfjsLib);
+        } else if (next) next(); else reject(new Error("pdf.js unavailable"));
+      };
+      s.onerror = function(){ if (next) next(); else reject(new Error("pdf.js failed to load")); };
+      document.head.appendChild(s);
+    }
+    trySrc("assets/pdf.min.js", "assets/pdf.worker.min.js", function(){
+      trySrc("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+             "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", null);
+    });
+  });
+  return pdfLibPromise;
+}
+var docRenderId = 0;
+var docBufferCache = {};
+function docDict(){
+  var L = (typeof lang !== "undefined" && lang) ? lang : "en";
+  return (typeof STR !== "undefined" && STR && STR[L]) ? STR[L] : null;
+}
+function setDocStatus(mode){
+  var status = document.getElementById("cvStatus");
+  var text = document.getElementById("cvStatusText");
+  var actions = document.getElementById("cvStatusActions");
+  var spinner = status ? status.querySelector(".cv-spinner") : null;
+  if (!status) return;
+  var dict = docDict();
+  if (mode === "hide"){ status.style.display = "none"; return; }
+  status.style.display = "";
+  if (spinner) spinner.style.display = mode === "loading" ? "" : "none";
+  if (actions) actions.hidden = mode !== "error";
+  if (text) text.textContent = mode === "error"
+    ? ((dict && dict.cvError) || "The preview could not load here. Open the file in a new tab or download it instead.")
+    : ((dict && dict.cvLoading) || "Loading the file…");
+}
+function renderDoc(kind){
+  var myId = ++docRenderId;
+  var pagesEl = document.getElementById("cvPages");
+  if (pagesEl) pagesEl.innerHTML = "";
+  if (cvViewer) cvViewer.scrollTop = 0;
+  setDocStatus("loading");
+  var url = docUrl(kind);
+  var bufPromise = docBufferCache[url]
+    ? Promise.resolve(docBufferCache[url])
+    : fetch(url).then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      }).then(function(buf){ docBufferCache[url] = buf; return buf; });
+  Promise.all([loadPdfLib(), bufPromise]).then(function(res){
+    if (myId !== docRenderId) return null;
+    var pdfjsLib = res[0];
+    return pdfjsLib.getDocument({ data: res[1].slice(0) }).promise;
+  }).then(function(pdf){
+    if (!pdf || myId !== docRenderId) return;
+    var chain = Promise.resolve();
+    var first = true;
+    for (var n = 1; n <= pdf.numPages; n++){
+      (function(pageNum){
+        chain = chain.then(function(){
+          if (myId !== docRenderId) return;
+          return pdf.getPage(pageNum).then(function(page){
+            if (myId !== docRenderId) return;
+            var base = page.getViewport({ scale: 1 });
+            var targetW = Math.min((cvViewer ? cvViewer.clientWidth : 832) - 32, 800);
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var scale = Math.min((targetW / base.width) * dpr, 3);
+            var viewport = page.getViewport({ scale: scale });
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            canvas.setAttribute("role", "img");
+            canvas.setAttribute("aria-label", "Page " + pageNum + " / " + pdf.numPages);
+            if (pagesEl) pagesEl.appendChild(canvas);
+            return page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise;
+          }).then(function(){
+            if (first && myId === docRenderId){ first = false; setDocStatus("hide"); }
+          });
+        });
+      })(n);
+    }
+    return chain;
+  }).catch(function(err){
+    if (window.console) console.warn("PDF preview failed:", err);
+    if (myId === docRenderId) setDocStatus("error");
+  });
+}
+function openDoc(kind, e){
+  if (e) e.preventDefault();
+  if (!cvModal) return;
+  currentDoc = kind === "portfolio" ? "portfolio" : "cv";
+  syncDocModal();
+  cvModal.classList.add("open");
+  cvModal.setAttribute("aria-hidden","false");
+  document.body.classList.add("cv-open");
+  renderDoc(currentDoc);
+  var c = document.getElementById("cvClose"); if (c) c.focus();
+}
+function closeCv(){
+  if (!cvModal || !cvModal.classList.contains("open")) return;
+  docRenderId++;
+  cvModal.classList.remove("open");
+  cvModal.setAttribute("aria-hidden","true");
+  document.body.classList.remove("cv-open");
+  var pagesEl = document.getElementById("cvPages");
+  if (pagesEl) pagesEl.innerHTML = "";
+}
+function openCv(e){ openDoc("cv", e); }
+function openPortfolio(e){ openDoc("portfolio", e); }
+document.querySelectorAll(".cv-open-link").forEach(function(a){
+  a.addEventListener("click", openCv);
+});
+document.querySelectorAll(".pf-open-link").forEach(function(a){
+  a.addEventListener("click", openPortfolio);
+});
+if (cvModal){
+  cvModal.querySelector(".cv-scrim").addEventListener("click", closeCv);
+  document.getElementById("cvClose").addEventListener("click", closeCv);
+}
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && cvModal && cvModal.classList.contains("open")
+      && !adminRoot.classList.contains("open")) closeCv();
+});
+
+
+
+/* ---------- build empty slots ---------- */
+var spark = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/><path d="M19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9L19 15z"/></svg>';
+function skel(){return '<div class="skel" aria-hidden="true"><i></i><i></i></div>';}
+
+function buildWork(instant){
+  var html = CFG.projects.map(function(p,i){
+    var cover = p.img
+      ? '<div class="cover has-img"><span class="num">0'+(i+1)+'</span><img class="cover-img" src="'+esc(p.img)+'" alt="'+esc(p.titleEn)+'"></div>'
+      : '<div class="cover"><span class="num">0'+(i+1)+'</span><span class="plus">+</span>'
+        + '<span class="slot-note" data-en="Add project cover" data-ar="ضيف غلاف المشروع">Add project cover</span></div>';
+    var href = p.link || "#contact";
+    var ext = p.link ? ' target="_blank" rel="noopener"' : "";
+    return '<a class="project reveal"'+(instant?' style="opacity:1"':"")+' href="'+esc(href)+'"'+ext
+      + ' data-cursor-en="VIEW" data-cursor-ar="شوف" aria-label="'+esc(p.titleEn)+'">'
+      + cover
+      + '<div class="proj-meta"><h3 class="display" data-en="'+esc(p.titleEn)+'" data-ar="'+esc(p.titleAr)+'">'+esc(p.titleEn)+'</h3>'
+      + '<span data-en="'+esc(p.catEn)+'" data-ar="'+esc(p.catAr)+'">'+esc(p.catEn)+'</span></div>'
+      + (p.img ? "" : skel()) + '</a>';
+  }).join("");
+  document.getElementById("workGrid").innerHTML = html ||
+    '<p class="slot-note" data-en="No projects yet — add them from the dashboard" data-ar="لسه مفيش مشاريع — ضيفها من الداشبورد">No projects yet — add them from the dashboard</p>';
+  bindTilt();
+}
+function buildServices(instant){
+  document.getElementById("svcList").innerHTML = CFG.services.length ? CFG.services.map(function(s,i){
+    var hasDesc = s.descEn || s.descAr;
+    var body = hasDesc
+      ? '<p style="font-size:16px;line-height:1.6;font-weight:500" data-en="'+esc(s.descEn)+'" data-ar="'+esc(s.descAr)+'">'+esc(s.descEn)+'</p>'
+      : skel()+'<p class="slot-note" style="margin-top:12px" data-en="Add service description" data-ar="ضيف وصف الخدمة">Add service description</p>';
+    return '<div class="svc reveal"'+(instant?' style="opacity:1"':"")+'><span class="n">0'+(i+1)+'</span>'
+      + '<h3 class="display" data-en="'+esc(s.titleEn)+'" data-ar="'+esc(s.titleAr)+'">'+esc(s.titleEn)+'</h3>'
+      + '<div>'+body+'</div></div>';
+  }).join("") : '<p class="slot-note" data-en="No services yet — add them from the dashboard" data-ar="لسه مفيش خدمات — ضيفها من الداشبورد">No services yet — add them from the dashboard</p>';
+}
+function buildMarquee(){
+  var en = CFG.marqueeEn.split(",").map(function(w){return w.trim();}).filter(Boolean);
+  var ar = CFG.marqueeAr.split(",").map(function(w){return w.trim();}).filter(Boolean);
+  var seq = en.map(function(w,i){
+    return '<span data-en="'+esc(w)+'" data-ar="'+esc(ar[i]||w)+'">'+esc(w)+"</span>"+spark;
+  }).join("");
+  document.getElementById("marquee").innerHTML = seq + seq + seq;
+}
+function buildStats(instant){
+  document.getElementById("numGrid").innerHTML = CFG.stats.length ? CFG.stats.map(function(s){
+    var v = parseInt(s.value,10) || 0;
+    return '<div class="stat reveal"'+(instant?' style="opacity:1"':"")+'><div class="big"><span class="count" data-to="'+v+'">'+v+'</span><sup>'+esc(s.suffix == null ? "+" : s.suffix)+'</sup></div>'
+      + '<p data-en="'+esc(s.labelEn)+'" data-ar="'+esc(s.labelAr)+'">'+esc(s.labelEn)+'</p>'
+      + (v ? "" : skel()+'<p class="slot-note" style="margin-top:12px" data-en="Add your number" data-ar="ضيف الرقم">Add your number</p>')
+      + '</div>';
+  }).join("") : '<p class="slot-note" data-en="No numbers yet — add them from the dashboard" data-ar="لسه مفيش أرقام — ضيفها من الداشبورد">No numbers yet — add them from the dashboard</p>';
+}
+function buildFaqs(instant){
+  document.getElementById("faqList").innerHTML = CFG.faqs.length ? CFG.faqs.map(function(q){
+    return '<div class="faq-item reveal"'+(instant?' style="opacity:1"':"")+'><button class="faq-q" aria-expanded="false">'
+      + '<span class="display" data-en="'+esc(q.qEn)+'" data-ar="'+esc(q.qAr)+'">'+esc(q.qEn)+'</span><span class="ic">+</span></button>'
+      + '<div class="faq-a"><div><span data-en="'+esc(q.aEn)+'" data-ar="'+esc(q.aAr)+'">'+esc(q.aEn)+'</span></div></div></div>';
+  }).join("") : '<p class="slot-note" data-en="No questions yet — add them from the dashboard" data-ar="لسه مفيش أسئلة — ضيفها من الداشبورد">No questions yet — add them from the dashboard</p>';
+  bindFaq();
+}
+function bindFaq(){
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn=item.querySelector(".faq-q"), panel=item.querySelector(".faq-a");
+    btn.addEventListener("click",function(){
+      var open=item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){
+        o.classList.remove("open");
+        o.querySelector(".faq-q").setAttribute("aria-expanded","false");
+        if(window.gsap) gsap.to(o.querySelector(".faq-a"),{height:0,duration:.5,ease:"power3.inOut"});
+        else o.querySelector(".faq-a").style.height="0px";
+      });
+      if(!open){
+        item.classList.add("open"); btn.setAttribute("aria-expanded","true");
+        if(window.gsap) gsap.to(panel,{height:"auto",duration:.55,ease:"power3.inOut"});
+        else panel.style.height="auto";
+      }
+    });
+  });
+}
+function bindTilt(){
+  if (!(finePointer && !reduced)) return;
+  document.querySelectorAll(".project").forEach(function(card){
+    var cover=card.querySelector(".cover");
+    if (!cover || card._tiltBound) return;
+    card._tiltBound = true;
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect();
+      var nx=(e.clientX-r.left)/r.width-0.5, ny=(e.clientY-r.top)/r.height-0.5;
+      cover.style.transform="perspective(900px) rotateX("+(-ny*5).toFixed(2)+"deg) rotateY("+(nx*6).toFixed(2)+"deg) translateY(-6px)";
+    },{passive:true});
+    card.addEventListener("pointerleave",function(){ cover.style.transform=""; });
+  });
+}
+buildWork(); buildServices(); buildMarquee(); buildStats(); buildFaqs();
+applyVisualCfg();
+
+/* ---------- clock / year ---------- */
+var clock = document.getElementById("clock");
+function tick(){
+  var d = new Date(), p = function(n){return String(n).padStart(2,"0");};
+  clock.textContent = p(d.getHours())+" : "+p(d.getMinutes())+" : "+p(d.getSeconds());
+}
+tick(); setInterval(tick,1000);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- nav state ---------- */
+var nav = document.getElementById("nav");
+var navTick=false;
+window.addEventListener("scroll",function(){
+  if(navTick) return; navTick=true;
+  requestAnimationFrame(function(){
+    navTick=false;
+    nav.classList.toggle("scrolled", window.scrollY > window.innerHeight*0.72);
+  });
+},{passive:true});
+
+/* ---------- custom cursor with eyes (replaces the native one) ---------- */
+var mouseX = innerWidth/2, mouseY = innerHeight/2;
+if (finePointer){
+  var cursor = document.getElementById("cursor"),
+      curEyes = cursor.querySelector(".cur-eyes"),
+      cursorLabel = document.getElementById("cursor-label");
+  var cx=mouseX, cy=mouseY, px=cx, py=cy, cScale=1, cScaleTarget=1;
+  var curRunning=false;
+  function curLoop(){
+    px+=(cx-px)*0.24; py+=(cy-py)*0.24;
+    cScale+=(cScaleTarget-cScale)*0.22;
+    cursor.style.transform="translate3d("+px+"px,"+py+"px,0) translate(-50%,-50%) scale("+cScale.toFixed(3)+")";
+    if(Math.abs(cx-px)>0.4||Math.abs(cy-py)>0.4||Math.abs(cScaleTarget-cScale)>0.01)
+      requestAnimationFrame(curLoop);
+    else curRunning=false;
+  }
+  function curKick(){ if(!curRunning){curRunning=true;requestAnimationFrame(curLoop);} }
+  window.addEventListener("pointermove",function(e){
+    cx=e.clientX; cy=e.clientY; mouseX=cx; mouseY=cy;
+    cursor.style.opacity="1";
+    var nx=(cx/window.innerWidth-0.5)*2, ny=(cy/window.innerHeight-0.5)*2;
+    curEyes.style.transform="translate("+(nx*3.2)+"px,"+(ny*2.6)+"px)";
+    curKick();
+  },{passive:true});
+  document.addEventListener("pointerover",function(e){
+    var t=e.target;
+    if (!t.closest) return;
+    var labelled=t.closest("[data-cursor-en]");
+    var state="";
+    if (labelled){
+      cursorLabel.textContent = document.documentElement.lang==="ar"
+        ? labelled.getAttribute("data-cursor-ar")
+        : labelled.getAttribute("data-cursor-en");
+      state="view";
+    } else if (t.closest(".faq-q,.faq-item")) state="faq";
+    else if (t.closest("a,button,.svc,p,h1,h2,h3,h4,blockquote,cite,.bubble,.eyebrow,.slot-note,.hero-role,.scroll-hint")) state="smile";
+    cursor.classList.toggle("view",state==="view");
+    cursor.classList.toggle("faq",state==="faq");
+    cursor.classList.toggle("smile",state==="smile");
+  },{passive:true});
+  window.addEventListener("pointerdown",function(){ cScaleTarget=0.78; curKick(); },{passive:true});
+  window.addEventListener("pointerup",function(){ cScaleTarget=1; curKick(); },{passive:true});
+  document.addEventListener("mouseleave",function(){ cursor.style.opacity="0"; });
+}
+
+/* ---------- bilingual ---------- */
+var STR = {
+en:{logoMain:"Nour",logoSub:"Shokier",giant:"Nour Shokier",navWork:"Work",navAbout:"About",navServices:"Services",navFaq:"FAQ",letsTalk:"Let’s Talk",navCv:"CV",viewCv:"View CV",downloadCv:"Download CV",cvTitle:"Curriculum Vitae",navPortfolio:"Portfolio",viewPortfolio:"View Portfolio",downloadPortfolio:"Download Portfolio",pfTitle:"Portfolio",cvOpenTab:"Open in new tab",cvLoading:"Loading the file…",cvError:"The preview could not load here. Open the file in a new tab or download it instead.",waTip:"Chat on WhatsApp",
+scrollHint:"Scroll to explore",heroMeta:"Your guide for today",h1:'<span class="line"><span>Nour</span></span><span class="line"><span class="outline">Shokier</span></span>',
+role:"Senior Graphic Designer",
+intro:"Your intro goes here — one or two lines about what you design and who you design it for.",
+localTime:"Local time",seeWork:"See the work",
+aboutEyebrow:"About",aboutH2:'Your headline <span class="dim">goes right here,</span> big and bold.',
+aboutP:"A short paragraph about you — your experience, your style, and how you work with clients.",
+slotBio:"Empty slot — add your bio",moreAbout:"More about me",
+workH2:"Selected<br>Work",allProjects:"All projects",
+svcEyebrow:"What I do",svcH2:"Services, listed loud.",numEyebrow:"In numbers",
+quote:'Your client’s words <span class="dim">go here —</span> big enough to feel.',
+quoteCite:"Client name — Role, Company",
+faqEyebrow:"Good to know",faqH2:"Questions,<br>answered.",
+faqIntro:"Still curious? Add your contact note here and tell people how fast you reply.",
+footH2:"Got a project in mind?",startProject:"Start a project",slotEmail:"Empty slot — add your email",
+footPages:"Pages",footHome:"Home",footFollow:"Follow",footHello:"Say hello",
+cityRemote:"Your city &amp; remote",rights:"Nour Shokier. All rights reserved.",backTop:"Back to top",
+bubbleHero:"Welcome! I’m Nour Shokier, Senior Graphic Designer. Come on, let me show you my work, one piece at a time.",
+bubbleAbout:"Here you’ll get to know who I am, my experience, and how I work on every project — from the first idea to delivery.",
+bubbleWork:"These are selections from my work. Every project has an idea behind it, and every design is made to catch the eye and deliver the message.",
+bubbleServices:"These are the services I offer: brand identity, social media, and packaging. Pick what fits your project.",
+bubbleNumbers:"Numbers that speak for me: projects delivered, clients I’ve worked with, and years of experience in the field.",
+bubbleFaq:"Got questions? Here you’ll find answers to the things people ask most before we start working together.",
+bubbleContact:"Liked the work? Let’s talk! Send me a message and let’s start your next project together."},
+ar:{logoMain:"نور",logoSub:"شُقير",giant:"نور شُقير",navWork:"الشغل",navAbout:"عني",navServices:"الخدمات",navFaq:"الأسئلة",letsTalk:"يلا نتكلم",navCv:"السيرة الذاتية",viewCv:"عرض السيرة الذاتية",downloadCv:"تحميل السيرة الذاتية",cvTitle:"السيرة الذاتية",navPortfolio:"البورتفوليو",viewPortfolio:"عرض البورتفوليو",downloadPortfolio:"تحميل البورتفوليو",pfTitle:"البورتفوليو",cvOpenTab:"افتح في تاب جديد",cvLoading:"بيتحمّل الملف…",cvError:"المعاينة ما اشتغلتش هنا. افتح الملف في تاب جديد أو حمّله على طول.",waTip:"كلمني واتساب",
+scrollHint:"انزل عشان تستكشف",heroMeta:"مرشدك النهاردة",h1:'<span class="line"><span>نور</span></span><span class="line"><span class="outline">شُقير</span></span>',
+role:"سينيور جرافيك ديزاينر",
+intro:"مقدمتك تتحط هنا — سطر أو اتنين عن إنت بتصمم إيه ولمين.",
+localTime:"التوقيت المحلي",seeWork:"شوف الشغل",
+aboutEyebrow:"عني",aboutH2:'عنوانك <span class="dim">يتحط هنا،</span> كبير وواضح.',
+aboutP:"فقرة قصيرة عنك — خبرتك، ستايلك، وإزاي بتشتغل مع العملاء.",
+slotBio:"مكان فاضي — ضيف نبذة عنك",moreAbout:"اعرف عني أكتر",
+workH2:"شغل<br>مختار",allProjects:"كل المشاريع",
+svcEyebrow:"بعمل إيه",svcH2:"خدمات، بصوت عالي.",numEyebrow:"بالأرقام",
+quote:'كلام عميلك <span class="dim">يتحط هنا —</span> كبير لدرجة يتحس.',
+quoteCite:"اسم العميل — المنصب، الشركة",
+faqEyebrow:"حلو تعرف",faqH2:"أسئلة،<br>وإجاباتها.",
+faqIntro:"لسه عندك فضول؟ ضيف ملحوظة التواصل هنا وقول للناس بترد في قد إيه.",
+footH2:"عندك مشروع في بالك؟",startProject:"ابدأ مشروع",slotEmail:"مكان فاضي — ضيف إيميلك",
+footPages:"الصفحات",footHome:"الرئيسية",footFollow:"تابعني",footHello:"قول أهلاً",
+cityRemote:"مدينتك وعن بُعد",rights:"نور شُقير. كل الحقوق محفوظة.",backTop:"ارجع لفوق",
+bubbleHero:"أهلاً بيك! أنا نور شُقير، سينيور جرافيك ديزاينر. تعالى أفرّجك على شغلي واحدة واحدة.",
+bubbleAbout:"هنا هتعرف أنا مين، وخبرتي إيه، وإزاي بشتغل على كل مشروع من أول فكرة لحد التسليم.",
+bubbleWork:"دي مختارات من شغلي. كل مشروع وراه فكرة، وكل تصميم معمول عشان يشد العين ويوصل الرسالة.",
+bubbleServices:"دي الخدمات اللي بقدمها: هوية بصرية، سوشيال ميديا، وباكدجينج. اختار اللي يناسب مشروعك.",
+bubbleNumbers:"أرقام بتتكلم عني: مشاريع اتنفذت، وعملاء اشتغلت معاهم، وسنين خبرة في المجال.",
+bubbleFaq:"عندك أسئلة؟ هنا هتلاقي إجابات على أكتر حاجات بتتسأل قبل ما نبدأ شغل مع بعض.",
+bubbleContact:"عجبك الشغل؟ يلا نتكلم! ابعتلي رسالة ونبدأ مشروعك الجاي مع بعض."}
+};
+["en","ar"].forEach(function(L){ Object.keys(CFG.texts[L]||{}).forEach(function(k){
+  if (STR[L][k] === undefined) return;
+  var v = CFG.texts[L][k];
+  if (typeof v === "string"){ /* rename migration for texts saved before it */
+    if (k === "giant" && v === "Nour El Din") v = "Nour Shokier";
+    else if (k === "giant" && v === "نور الدين") v = "نور شُقير";
+    else v = v.split("Nour El Din Shoukier").join("Nour Shokier")
+              .split("Nour El Din Shokier").join("Nour Shokier")
+              .split("Nour El Din").join("Nour")
+              .split("SHOUKIER").join("SHOKIER")
+              .split("Shoukier").join("Shokier")
+              .split("نور الدين شُقير").join("نور شُقير")
+              .split("نور الدين").join("نور")
+              .split("شقير").join("شُقير");
+  }
+  STR[L][k] = v;
+}); });
+var lang = "en";
+
+/* ---------- speech bubbles: type out on arrival, every time ----------
+   A bubble pops in and types its text character by character when it
+   comes into view (hero included, on load). Scrolling away cancels the
+   typing and clears it, so coming back retypes from the start. The
+   not-yet-typed remainder stays in the layout invisibly, so the bubble
+   keeps its final size and nothing jumps around while it types. */
+var bubbleStates = [];
+function bubbleParts(text){
+  if (window.Intl && Intl.Segmenter){
+    try{
+      var seg = new Intl.Segmenter(undefined, {granularity:"grapheme"});
+      return Array.from(seg.segment(text), function(s){ return s.segment; });
+    }catch(e){}
+  }
+  return Array.from(text);
+}
+function bubbleRender(st){
+  st.typed.textContent = st.parts.slice(0, st.count).join("");
+  st.ghost.textContent = st.parts.slice(st.count).join("");
+}
+function bubbleStop(st){
+  if (st.timer){ clearTimeout(st.timer); st.timer = null; }
+  st.token++;
+}
+function bubbleReset(st){
+  bubbleStop(st);
+  st.active = false; st.done = false; st.count = 0;
+  bubbleRender(st);
+  st.el.classList.remove("bubble-in", "typing");
+}
+function bubbleFinish(st){
+  bubbleStop(st);
+  st.count = st.parts.length; st.done = true;
+  bubbleRender(st);
+  st.el.classList.add("bubble-in");
+  var token = st.token;
+  st.timer = setTimeout(function(){
+    if (st.token === token) st.el.classList.remove("typing");
+  }, 1300);
+}
+function bubbleDelay(ch){
+  if (".!?؟…".indexOf(ch) > -1) return 280;
+  if (",;:،".indexOf(ch) > -1) return 160;
+  if (ch === " ") return 16;
+  return 21 + Math.random() * 19;
+}
+function bubbleSchedule(st, delay){
+  var token = st.token;
+  st.timer = setTimeout(function(){
+    if (st.token !== token || !st.active) return;
+    if (st.count >= st.parts.length){ bubbleFinish(st); return; }
+    st.count++;
+    bubbleRender(st);
+    if (st.count >= st.parts.length) bubbleFinish(st);
+    else bubbleSchedule(st, bubbleDelay(st.parts[st.count - 1]));
+  }, delay);
+}
+function bubbleType(st, delay){
+  bubbleStop(st);
+  st.active = true; st.done = false; st.count = 0;
+  bubbleRender(st);
+  st.el.classList.add("bubble-in", "typing");
+  bubbleSchedule(st, delay || 60);
+}
+function refreshBubbles(silent){
+  bubbleStates.forEach(function(st){
+    var full = STR[lang][st.key];
+    if (typeof full !== "string") full = st.full;
+    if (full !== st.full){
+      st.full = full;
+      st.parts = bubbleParts(full);
+      st.sr.textContent = full;
+    }
+    if (reduced){
+      bubbleStop(st);
+      st.active = true; st.done = true; st.count = st.parts.length;
+      bubbleRender(st);
+      st.el.classList.add("bubble-in");
+      st.el.classList.remove("typing");
+    } else if (st.active){
+      /* language switch retypes the bubble on screen; dashboard edits
+         (silent) just show the edited text in full for preview */
+      if (silent) bubbleFinish(st);
+      else bubbleType(st, 140);
+    } else {
+      bubbleReset(st);
+    }
+  });
+}
+function initBubbles(){
+  document.querySelectorAll(".bubble").forEach(function(el){
+    var span = el.querySelector(".bubble-text");
+    if (!span) return;
+    var key = span.getAttribute("data-i18n");
+    var full = (key && typeof STR[lang][key] === "string") ? STR[lang][key] : span.textContent;
+    var sr = document.createElement("span");
+    sr.className = "bubble-sr";
+    sr.textContent = full;
+    el.insertBefore(sr, span);
+    span.setAttribute("aria-hidden", "true");
+    span.textContent = "";
+    var typed = document.createElement("span");
+    var caret = document.createElement("span");
+    caret.className = "caret"; caret.setAttribute("aria-hidden", "true");
+    var ghost = document.createElement("span");
+    ghost.className = "bubble-ghost";
+    span.appendChild(typed); span.appendChild(caret); span.appendChild(ghost);
+    var st = { el:el, key:key, sr:sr, typed:typed, ghost:ghost,
+      full:full, parts:bubbleParts(full), count:0,
+      active:false, done:false, timer:null, token:0 };
+    el._bubbleState = st;
+    bubbleStates.push(st);
+    el.addEventListener("click", function(){
+      if (st.active && !st.done) bubbleFinish(st);
+    });
+  });
+  refreshBubbles(true);
+  if (reduced || !("IntersectionObserver" in window)){
+    bubbleStates.forEach(function(st){ if (!st.active) bubbleFinish(st); st.active = true; });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var st = entry.target._bubbleState;
+      if (!st) return;
+      if (entry.intersectionRatio >= 0.35 && !st.active){
+        bubbleType(st, entry.target.id === "heroBubble" ? 550 : 70);
+      } else if (entry.intersectionRatio <= 0.08 && st.active){
+        bubbleReset(st);
+      }
+    });
+  }, {threshold:[0, 0.08, 0.35, 0.7]});
+  bubbleStates.forEach(function(st){ io.observe(st.el); });
+  document.addEventListener("visibilitychange", function(){
+    bubbleStates.forEach(function(st){
+      if (!st.active || st.done) return;
+      if (document.hidden){
+        if (st.timer){ clearTimeout(st.timer); st.timer = null; }
+      } else if (!st.timer){
+        bubbleSchedule(st, 120);
+      }
+    });
+  });
+}
+
+function applyLang(next, silent){
+  lang = next;
+  try{ localStorage.setItem("nour-lang", next); }catch(e){}
+  var root = document.documentElement;
+  root.lang = next === "ar" ? "ar" : "en";
+  root.dir = next === "ar" ? "rtl" : "ltr";
+  applySiteMeta();
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    if (el.classList.contains("bubble-text")) return; /* typed by the bubble system */
+    var v = STR[next][el.getAttribute("data-i18n")];
+    if (v != null) el.innerHTML = v;
+  });
+  document.querySelectorAll("[data-en]").forEach(function(el){
+    el.innerHTML = el.getAttribute(next === "ar" ? "data-ar" : "data-en");
+  });
+  refreshBubbles(silent);
+  document.getElementById("langEn").classList.toggle("active", next === "en");
+  document.getElementById("langAr").classList.toggle("active", next === "ar");
+  syncDocModal();
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}
+function switchLang(next){
+  applyLang(next);
+}
+document.getElementById("langEn").addEventListener("click", function(){ switchLang("en"); });
+document.getElementById("langAr").addEventListener("click", function(){ switchLang("ar"); });
+try{
+  var savedLang = localStorage.getItem("nour-lang");
+  if (savedLang === "ar" || savedLang === "en") applyLang(savedLang);
+  else if (CFG.settings.defaultLang === "ar" || CFG.settings.defaultLang === "en")
+    applyLang(CFG.settings.defaultLang);
+}catch(e){}
+initBubbles();
+
+/* ---------- smooth scroll + GSAP ---------- */
+document.addEventListener("click",function(e){
+  var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if (!a) return;
+  var id = a.getAttribute("href"); if (!id || id.length < 2) return;
+  var el = document.querySelector(id); if (!el) return;
+  e.preventDefault();
+  var y = el.getBoundingClientRect().top + window.scrollY - 70;
+  window.scrollTo({top:y, behavior: reduced ? "auto" : "smooth"});
+});
+document.getElementById("toTop").addEventListener("click",function(){
+  window.scrollTo({top:0,behavior: reduced ? "auto" : "smooth"});
+});
+
+if (window.gsap && !reduced){
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* hero entrance */
+  gsap.timeline({defaults:{ease:"power4.out"}})
+    .from("#nav",{y:-40,opacity:0,duration:.9},.1)
+    .from(".char-stage",{opacity:0,duration:1,ease:"power2.out"},.15)
+    .from(".hero h1 .line>span",{yPercent:115,duration:1.05,stagger:.12},.45)
+    .from("[data-hero]",{y:34,opacity:0,duration:.9,stagger:.14},.75)
+    .from(".hero-ghost",{opacity:0,xPercent:-46,duration:1.4},.3);
+
+  /* hero text parallax on scroll — the character stays anchored */
+  gsap.to(".hero-bottom",{y:-60,opacity:.15,ease:"none",
+    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to(".hero-ghost",{xPercent:6,ease:"none",
+    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+
+  /* section reveals */
+  gsap.utils.toArray(".reveal").forEach(function(el){
+    gsap.fromTo(el,{y:56,opacity:0},{
+      y:0,opacity:1,duration:1,ease:"power3.out",
+      scrollTrigger:{trigger:el,start:"top 88%"}
+    });
+  });
+
+  /* guide character rises in; its bubble pops + types via initBubbles */
+  document.querySelectorAll(".guide").forEach(function(guide){
+    gsap.from(guide.querySelector(".guide-char"),{y:44,opacity:0,duration:.9,ease:"power3.out",
+      scrollTrigger:{trigger:guide,start:"top 88%"}});
+  });
+
+  /* marquee — eases to a near-pause under the cursor, then speeds back */
+  var track=document.getElementById("marquee");
+  var marqueeTween=gsap.to(track,{xPercent:-33.333,duration:22,ease:"none",repeat:-1});
+  var marqueeEl=document.querySelector(".marquee");
+  marqueeEl.addEventListener("pointerenter",function(){
+    gsap.to(marqueeTween,{timeScale:0.12,duration:.6,ease:"power2.out"});
+  });
+  marqueeEl.addEventListener("pointerleave",function(){
+    gsap.to(marqueeTween,{timeScale:1,duration:.8,ease:"power2.out"});
+  });
+
+  /* giant footer name */
+  gsap.from("#giant",{yPercent:38,opacity:0,rotate:-6,duration:1.2,ease:"power3.out",
+    scrollTrigger:{trigger:"#giant",start:"top 92%"}});
+
+  /* magnetic buttons */
+  if(finePointer){
+    document.querySelectorAll(".magnetic").forEach(function(el){
+      el.addEventListener("pointermove",function(e){
+        var r=el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.28,y:(e.clientY-r.top-r.height/2)*.38,duration:.4,ease:"power3.out"});
+      });
+      el.addEventListener("pointerleave",function(){
+        gsap.to(el,{x:0,y:0,duration:.7,ease:"elastic.out(1,.45)"});
+      });
+    });
+  }
+} else {
+  document.querySelectorAll(".reveal").forEach(function(el){el.style.opacity="1";});
+}
+
+/* ================= admin dashboard =================
+   Open with /admin, #admin or ?admin. Edits apply live and save on
+   this device (localStorage); export/import JSON to move or back up. */
+var adminRoot = document.getElementById("adminRoot");
+var adminBuilt = false, adminAuthed = false;
+try { adminAuthed = sessionStorage.getItem("nour-admin-ok") === "1"; } catch(e){}
+
+var AR_FONTS = ["Cairo","Tajawal","Almarai","IBM Plex Sans Arabic","Rubik","Changa","El Messiri"];
+var EN_FONTS = ["Anton","Archivo","Inter","Poppins","Montserrat","Bebas Neue","Playfair Display","Space Grotesk","Caveat"];
+var TEXT_LABELS = [
+  ["giant","الاسم العملاق في الفوتر"],["letsTalk","زرار: يلا نتكلم"],
+  ["navCv","القائمة: السيرة الذاتية"],["viewCv","الهيرو: عرض السيرة الذاتية"],
+  ["downloadCv","الهيرو: تحميل السيرة الذاتية"],["cvTitle","نافذة السيرة الذاتية: العنوان"],
+  ["navPortfolio","القائمة: البورتفوليو"],["viewPortfolio","الهيرو: عرض البورتفوليو"],
+  ["downloadPortfolio","الهيرو: تحميل البورتفوليو"],["pfTitle","نافذة البورتفوليو: العنوان"],
+  ["cvOpenTab","نافذة السيرة الذاتية: افتح في تاب جديد"],["waTip","زرار الواتساب العايم: التلميح"],
+  ["scrollHint","تلميح السكرول"],["heroMeta","الهيرو: سطر صغير فوق الاسم"],
+  ["h1","الهيرو: الاسم الكبير (HTML)"],["role","الهيرو: المسمى الوظيفي"],
+  ["intro","الهيرو: المقدمة"],["localTime","الهيرو: التوقيت المحلي"],
+  ["seeWork","زرار: شوف الشغل"],
+  ["aboutEyebrow","عني: عنوان صغير"],["aboutH2","عني: العنوان الكبير (HTML)"],
+  ["aboutP","عني: الفقرة"],["slotBio","عني: ملحوظة المكان الفاضي"],["moreAbout","زرار: اعرف عني أكتر"],
+  ["workH2","الشغل: العنوان (HTML)"],["allProjects","زرار: كل المشاريع"],
+  ["svcEyebrow","الخدمات: عنوان صغير"],["svcH2","الخدمات: العنوان الكبير"],
+  ["numEyebrow","الأرقام: عنوان صغير"],["quote","شهادة العميل (HTML)"],
+  ["quoteCite","شهادة العميل: الاسم والمنصب"],["faqEyebrow","الأسئلة: عنوان صغير"],
+  ["faqH2","الأسئلة: العنوان (HTML)"],["faqIntro","الأسئلة: فقرة جانبية"],
+  ["footH2","الفوتر: العنوان الكبير"],["startProject","زرار: ابدأ مشروع"],
+  ["slotEmail","الفوتر: ملحوظة الإيميل الفاضي"],["footPages","الفوتر: الصفحات"],
+  ["footHome","الفوتر: الرئيسية"],["footFollow","الفوتر: تابعني"],["footHello","الفوتر: قول أهلاً"],
+  ["cityRemote","الفوتر: المدينة"],["rights","الفوتر: الحقوق"],["backTop","زرار: ارجع لفوق"],
+  ["bubbleHero","فقاعة الكاركتر: الهيرو"],["bubbleAbout","فقاعة الكاركتر: عني"],
+  ["bubbleWork","فقاعة الكاركتر: الشغل"],["bubbleServices","فقاعة الكاركتر: الخدمات"],
+  ["bubbleNumbers","فقاعة الكاركتر: الأرقام"],["bubbleFaq","فقاعة الكاركتر: الأسئلة"],
+  ["bubbleContact","فقاعة الكاركتر: التواصل"]
+];
+var COLOR_LABELS = [
+  ["red","اللون الأساسي (الأحمر)"],["redDeep","الأحمر الغامق"],["hero1","خلفية الهيرو — أول التدرج"],
+  ["deep2","خلفية عني والشهادة — آخر التدرج"],["dark","الغامق العام"],["cream","الكريمي"],
+  ["ink","لون النص الغامق"],["workBg","خلفية قسم الشغل"],["svcBg","خلفية الخدمات"],
+  ["faqBg","خلفية الأسئلة"],["numBg","خلفية الأرقام"],["footBg","خلفية الفوتر"],
+  ["bubbleBg","خلفية فقاعة الكلام"]
+];
+
+function adminToast(msg){
+  var t = document.getElementById("adminToast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+window.__adminToast = adminToast;
+
+function duoField(label, pathEn, pathAr, valEn, valAr, long, kind){
+  kind = kind || "text";
+  var tag = long ? "textarea" : "input";
+  var cls = long ? "ad-ta" : "ad-in";
+  return '<div class="ad-field"><label>'+label+'</label><div class="ad-duo">'
+    + '<div><span class="lang-tag">ENGLISH</span><'+tag+' class="'+cls+'" dir="ltr" data-path="'+pathEn+'" data-kind="'+kind+'"'
+    + (long ? '>'+esc(valEn)+'</textarea>' : ' value="'+esc(valEn)+'">')+'</div>'
+    + '<div><span class="lang-tag">عربي</span><'+tag+' class="'+cls+'" dir="rtl" data-path="'+pathAr+'" data-kind="'+kind+'"'
+    + (long ? '>'+esc(valAr)+'</textarea>' : ' value="'+esc(valAr)+'">')+'</div>'
+    + '</div></div>';
+}
+function oneField(label, path, val, opts){
+  opts = opts || {};
+  return '<div class="ad-field"><label>'+label+'</label>'
+    + '<input class="ad-in" dir="'+(opts.dir||"rtl")+'" type="'+(opts.type||"text")+'"'
+    + (opts.ph ? ' placeholder="'+esc(opts.ph)+'"' : "")
+    + ' data-path="'+path+'" data-kind="'+(opts.kind||"plain")+'" value="'+esc(val)+'">'
+    + (opts.hint ? '<p class="hint">'+opts.hint+'</p>' : "") + '</div>';
+}
+function switchRow(label, sub, path, on){
+  return '<div class="ad-switch"><div class="tx"><b>'+label+'</b><span>'+sub+'</span></div>'
+    + '<button type="button" class="ad-tgl'+(on?" on":"")+'" data-path="'+path+'" data-kind="switch" aria-label="'+label+'"></button></div>';
+}
+function fontGrid(slot, fonts, sample, big){
+  return '<div class="ad-fonts">' + fonts.map(function(f){
+    return '<button type="button" class="ad-font'+(CFG.fonts[slot]===f?" sel":"")+'" data-font-slot="'+slot+'" data-font="'+esc(f)+'">'
+      + '<span class="fname">'+esc(f)+'</span>'
+      + '<span class="fsample'+(big?" big":"")+'" style="font-family:\''+esc(f)+'\'">'+sample+'</span></button>';
+  }).join("") + '</div>';
+}
+
+var SECTION_LABELS = [
+  ["hero","الهيرو (أول الموقع)"],["about","قسم عني"],["work","قسم الشغل"],
+  ["services","قسم الخدمات"],["marquee","الشريط المتحرك"],["numbers","قسم الأرقام"],
+  ["testimonial","شهادة العميل"],["faq","قسم الأسئلة"],["contact","الفوتر / التواصل"],
+  ["whatsappFloat","زرار الواتساب العايم"]
+];
+function itemTools(list, i, total){
+  return '<span class="ad-tools">'
+    + '<button type="button" class="ad-tool" data-item-act="up" data-list="'+list+'" data-index="'+i+'" title="طلّع فوق" aria-label="طلّع فوق"'+(i===0?" disabled":"")+'>↑</button>'
+    + '<button type="button" class="ad-tool" data-item-act="down" data-list="'+list+'" data-index="'+i+'" title="نزّل تحت" aria-label="نزّل تحت"'+(i===total-1?" disabled":"")+'>↓</button>'
+    + '<button type="button" class="ad-tool" data-item-act="dup" data-list="'+list+'" data-index="'+i+'" title="انسخ" aria-label="انسخ">⧉</button>'
+    + '<button type="button" class="ad-tool del" data-item-act="del" data-list="'+list+'" data-index="'+i+'">احذف</button>'
+    + '</span>';
+}
+function addBtn(list, label){
+  return '<div class="ad-row" style="margin:4px 0 14px"><button type="button" class="ad-btn ghost" data-add-list="'+list+'">+ '+label+'</button></div>';
+}
+
+function buildAdmin(){
+  if (adminBuilt) return;
+  adminBuilt = true;
+
+  var siteHtml = '<div class="ad-note">هوية الموقع: العنوان اللي بيظهر في تاب المتصفح ونتائج البحث، وصف الميتا، الفافيكون، واللوجو. كل تعديل بيظهر فوراً وبيتحفظ على الجهاز ده.</div>'
+    + '<p class="ad-sec-t">عنوان الموقع والوصف</p>'
+    + duoField("عنوان الموقع (تاب المتصفح)","site.titleEn","site.titleAr",CFG.site.titleEn,CFG.site.titleAr,false,"site")
+    + duoField("وصف الميتا (نتائج البحث والمشاركة)","site.descEn","site.descAr",CFG.site.descEn,CFG.site.descAr,true,"site")
+    + '<p class="ad-sec-t">الفافيكون</p>'
+    + '<div class="ad-card"><h3>أيقونة الموقع</h3>'
+    + (CFG.site.favicon ? '<img class="ad-favicon-prev" src="'+esc(CFG.site.favicon)+'" alt="">' : '<p class="hint" style="margin-bottom:10px">لسه مفيش فافيكون — ارفع صورة مربعة (PNG أفضل) وهتظهر في تاب المتصفح.</p>')
+    + oneField("لينك صورة الفافيكون (اختياري)","site.favicon",CFG.site.favicon && CFG.site.favicon.indexOf("data:")!==0 ? CFG.site.favicon : "",{dir:"ltr",ph:"https://…/favicon.png",kind:"site"})
+    + '<div class="ad-row"><label class="ad-btn sm ghost" style="cursor:pointer">ارفع فافيكون<input type="file" accept="image/*" hidden data-upload="site.favicon"></label>'
+    + (CFG.site.favicon ? '<button type="button" class="ad-btn sm danger" data-clear-img="site.favicon">شيل الفافيكون</button>' : "")
+    + '</div></div>'
+    + '<p class="ad-sec-t">اللوجو</p>'
+    + '<div class="ad-card"><h3>لوجو صورة</h3>'
+    + (CFG.logo.img ? '<img class="ad-thumb" style="aspect-ratio:auto;max-height:120px;object-fit:contain" src="'+esc(CFG.logo.img)+'" alt="">' : '<p class="hint" style="margin-bottom:10px">لو رفعت صورة لوجو هتظهر في الهيدر بدل اللوجو النصي. PNG بخلفية شفافة أفضل.</p>')
+    + oneField("لينك صورة اللوجو (اختياري)","logo.img",CFG.logo.img && CFG.logo.img.indexOf("data:")!==0 ? CFG.logo.img : "",{dir:"ltr",ph:"https://…/logo.png",kind:"logo"})
+    + oneField("النص البديل للوجو (Alt)","logo.alt",CFG.logo.alt,{dir:"ltr",kind:"logo"})
+    + '<div class="ad-row"><label class="ad-btn sm ghost" style="cursor:pointer">ارفع صورة لوجو<input type="file" accept="image/*" hidden data-upload="logo.img"></label>'
+    + (CFG.logo.img ? '<button type="button" class="ad-btn sm danger" data-clear-img="logo.img">رجّع اللوجو النصي</button>' : "")
+    + '</div></div>'
+    + '<div class="ad-card"><h3>اللوجو النصي</h3>'
+    + duoField("اللوجو — السطر الأول","texts.en.logoMain","texts.ar.logoMain",STR.en.logoMain,STR.ar.logoMain,false,"text")
+    + duoField("اللوجو — السطر التاني","texts.en.logoSub","texts.ar.logoSub",STR.en.logoSub,STR.ar.logoSub,false,"text")
+    + '</div>';
+
+  var sectionsHtml = '<div class="ad-note">شغّل أو اقفل أي قسم في الموقع، وعدّل لينكات القائمة اللي فوق (إضافة، حذف، ترتيب، إخفاء). لو قفلت قسم، اخفي لينكه من القائمة كمان.</div>'
+    + '<p class="ad-sec-t">إظهار وإخفاء الأقسام</p>'
+    + SECTION_LABELS.map(function(pair){
+        return switchRow(pair[1], CFG.sections[pair[0]] === false ? "مقفل دلوقتي" : "ظاهر في الموقع",
+          "sections."+pair[0], CFG.sections[pair[0]] !== false);
+      }).join("")
+    + '<p class="ad-sec-t">لينكات القائمة</p>'
+    + CFG.navLinks.map(function(item,i){
+        return '<div class="ad-card"><h3><span class="n">'+(i+1)+'</span>لينك '+(i+1)+itemTools("navLinks",i,CFG.navLinks.length)+'</h3>'
+          + duoField("اسم اللينك","navLinks."+i+".labelEn","navLinks."+i+".labelAr",item.labelEn,item.labelAr,false,"nav")
+          + oneField("اللينك بيودي على فين","navLinks."+i+".href",item.href,{dir:"ltr",ph:"#work أو https://…",kind:"nav",hint:"أقسام الموقع: #top #about #work #services #numbers #faq #contact — أو لينك خارجي كامل."})
+          + switchRow("ظاهر في القائمة","اقفله عشان تخفي اللينك من غير ما تحذفه","navLinks."+i+".show",item.show !== false)
+          + '</div>';
+      }).join("")
+    + addBtn("navLinks","زوّد لينك قائمة");
+
+  var textsHtml = '<div class="ad-note">كل نص في الموقع هنا بالعربي والإنجليزي. أي تعديل بيظهر فوراً على الموقع وبيتحفظ على الجهاز ده. الخانات اللي مكتوب جنبها (HTML) تقدر تستخدم فيها &lt;br&gt; لسطر جديد و &lt;span class="dim"&gt;نص&lt;/span&gt; لنص باهت.</div>'
+    + TEXT_LABELS.map(function(pair){
+        var k = pair[0];
+        var long = (STR.en[k]||"").length > 60 || (STR.ar[k]||"").length > 60;
+        return duoField(pair[1], "texts.en."+k, "texts.ar."+k, STR.en[k]||"", STR.ar[k]||"", long);
+      }).join("");
+
+  var projectsHtml = '<div class="ad-note">عدّل عنوان وتصنيف كل مشروع، وارفع صورة غلاف من جهازك أو حط لينك صورة، ولينك المشروع لو موجود.</div>'
+    + CFG.projects.map(function(p,i){
+        return '<div class="ad-card"><h3><span class="n">'+(i+1)+'</span>مشروع '+(i+1)+itemTools("projects",i,CFG.projects.length)+'</h3>'
+          + (p.img ? '<img class="ad-thumb" src="'+esc(p.img)+'" alt="">' : "")
+          + duoField("العنوان","projects."+i+".titleEn","projects."+i+".titleAr",p.titleEn,p.titleAr,false,"projects")
+          + duoField("التصنيف والسنة","projects."+i+".catEn","projects."+i+".catAr",p.catEn,p.catAr,false,"projects")
+          + oneField("لينك المشروع (اختياري)","projects."+i+".link",p.link,{dir:"ltr",ph:"https://…",kind:"projects"})
+          + oneField("لينك صورة الغلاف (اختياري)","projects."+i+".img",p.img && p.img.indexOf("data:")!==0 ? p.img : "",{dir:"ltr",ph:"https://…",kind:"projects"})
+          + '<div class="ad-row"><label class="ad-btn sm ghost" style="cursor:pointer">ارفع صورة غلاف<input type="file" accept="image/*" hidden data-upload="projects.'+i+'.img"></label>'
+          + (p.img ? '<button type="button" class="ad-btn sm danger" data-clear-img="projects.'+i+'.img">شيل الصورة</button>' : "")
+          + '</div></div>';
+      }).join("")
+    + addBtn("projects","زوّد مشروع");
+
+  var servicesHtml = '<p class="ad-sec-t">الخدمات</p>'
+    + CFG.services.map(function(s,i){
+        return '<div class="ad-card"><h3><span class="n">'+(i+1)+'</span>خدمة '+(i+1)+itemTools("services",i,CFG.services.length)+'</h3>'
+          + duoField("اسم الخدمة","services."+i+".titleEn","services."+i+".titleAr",s.titleEn,s.titleAr,false,"services")
+          + duoField("الوصف","services."+i+".descEn","services."+i+".descAr",s.descEn,s.descAr,true,"services")
+          + '</div>';
+      }).join("")
+    + addBtn("services","زوّد خدمة")
+    + '<p class="ad-sec-t">الأرقام</p>'
+    + CFG.stats.map(function(s,i){
+        return '<div class="ad-card"><h3><span class="n">'+(i+1)+'</span>رقم '+(i+1)+itemTools("stats",i,CFG.stats.length)+'</h3>'
+          + oneField("الرقم","stats."+i+".value",s.value,{dir:"ltr",type:"number",kind:"stats"})
+          + duoField("الوصف","stats."+i+".labelEn","stats."+i+".labelAr",s.labelEn,s.labelAr,false,"stats")
+          + oneField("علامة بعد الرقم (زي + أو %)","stats."+i+".suffix",s.suffix == null ? "+" : s.suffix,{dir:"ltr",kind:"stats"})
+          + '</div>';
+      }).join("")
+    + addBtn("stats","زوّد رقم")
+    + '<p class="ad-sec-t">الشريط المتحرك</p>'
+    + oneField("كلمات الشريط بالإنجليزي (افصل بفاصلة)","marqueeEn",CFG.marqueeEn,{dir:"ltr",kind:"marquee"})
+    + oneField("كلمات الشريط بالعربي (افصل بفاصلة)","marqueeAr",CFG.marqueeAr,{kind:"marquee"});
+
+  var faqHtml = CFG.faqs.map(function(q,i){
+      return '<div class="ad-card"><h3><span class="n">'+(i+1)+'</span>سؤال '+(i+1)+itemTools("faqs",i,CFG.faqs.length)+'</h3>'
+        + duoField("السؤال","faqs."+i+".qEn","faqs."+i+".qAr",q.qEn,q.qAr,false,"faqs")
+        + duoField("الإجابة","faqs."+i+".aEn","faqs."+i+".aAr",q.aEn,q.aAr,true,"faqs")
+        + '</div>';
+    }).join("")
+    + addBtn("faqs","زوّد سؤال");
+
+  var contactHtml = '<div class="ad-note">بيانات التواصل ولينكات السوشيال اللي بتظهر في الفوتر — زوّد، احذف، رتّب، أو اخفي أي لينك. لينك WhatsApp هنا هو كمان لينك الزرار العايم.</div>'
+    + oneField("الإيميل","contact.email",CFG.contact.email,{dir:"ltr",ph:"you@email.com",kind:"contact"})
+    + '<p class="ad-sec-t">لينكات السوشيال</p>'
+    + CFG.socials.map(function(item,i){
+        return '<div class="ad-card"><h3><span class="n">'+(i+1)+'</span>'+esc(item.label || "لينك")+' '+itemTools("socials",i,CFG.socials.length)+'</h3>'
+          + oneField("اسم اللينك","socials."+i+".label",item.label,{dir:"ltr",kind:"socials"})
+          + oneField("الرابط","socials."+i+".url",item.url,{dir:"ltr",ph:"https://…",kind:"socials",hint:"سيبه فاضي لو لسه معندكش لينك — هيظهر في الفوتر من غير ما يودي بره."})
+          + switchRow("ظاهر في الفوتر","اقفله عشان تخفي اللينك من غير ما تحذفه","socials."+i+".show",item.show !== false)
+          + '</div>';
+      }).join("")
+    + addBtn("socials","زوّد لينك سوشيال")
+    + '<p class="ad-sec-t">السيرة الذاتية (CV)</p>'
+    + '<div class="ad-note">الـ CV بيظهر تحت الاسم في الهيرو (عرض + تحميل) وفي الهيدر فوق. ارفع ملف PDF جديد أو حط لينك مباشر لملف PDF عشان تستبدل الملف الأصلي المرفق مع الموقع.</div>'
+    + '<div class="ad-card"><h3>ملف السيرة الذاتية</h3>'
+    + oneField("لينك ملف PDF (اختياري)","cv.url",CFG.cv.url && CFG.cv.url.indexOf("data:")!==0 ? CFG.cv.url : "",{dir:"ltr",ph:"https://…/cv.pdf",kind:"cv",hint: CFG.cv.url && CFG.cv.url.indexOf("data:")===0 ? "في ملف PDF مرفوع حالياً من الجهاز ده. حط لينك هنا أو ارفع ملف جديد عشان تستبدله." : "سيبه فاضي عشان يفضل ملف Nour_Shokier-CV-2026.pdf الأصلي."})
+    + oneField("اسم الملف وقت التحميل","cv.name",CFG.cv.name,{dir:"ltr",ph:"Nour_Shokier-CV-2026.pdf",kind:"cv"})
+    + '<div class="ad-row"><label class="ad-btn sm ghost" style="cursor:pointer">ارفع ملف PDF<input type="file" accept="application/pdf,.pdf" hidden data-upload-doc="cv"></label>'
+    + '<button type="button" class="ad-btn sm ghost" data-doc-preview="cv">شوف الـ CV الحالي</button>'
+    + (CFG.cv.url || CFG.cv.name ? '<button type="button" class="ad-btn sm danger" data-doc-reset="cv">رجّع الأصلي</button>' : "")
+    + '</div></div>'
+    + '<p class="ad-sec-t">البورتفوليو (Portfolio)</p>'
+    + '<div class="ad-note">البورتفوليو بيظهر تحت الاسم في الهيرو (عرض + تحميل) وفي الهيدر فوق جنب الـ CV. ارفع ملف PDF جديد أو حط لينك مباشر لملف PDF عشان تستبدل الملف الأصلي المرفق مع الموقع. لو الملف كبير (أكتر من 2.5 ميجا) استخدم اللينك المباشر.</div>'
+    + '<div class="ad-card"><h3>ملف البورتفوليو</h3>'
+    + oneField("لينك ملف PDF (اختياري)","portfolio.url",CFG.portfolio.url && CFG.portfolio.url.indexOf("data:")!==0 ? CFG.portfolio.url : "",{dir:"ltr",ph:"https://…/portfolio.pdf",kind:"portfolio",hint: CFG.portfolio.url && CFG.portfolio.url.indexOf("data:")===0 ? "في ملف PDF مرفوع حالياً من الجهاز ده. حط لينك هنا أو ارفع ملف جديد عشان تستبدله." : "سيبه فاضي عشان يفضل ملف NS-MINI_PORT.pdf الأصلي."})
+    + oneField("اسم الملف وقت التحميل","portfolio.name",CFG.portfolio.name,{dir:"ltr",ph:"NS-MINI_PORT.pdf",kind:"portfolio"})
+    + '<div class="ad-row"><label class="ad-btn sm ghost" style="cursor:pointer">ارفع ملف PDF<input type="file" accept="application/pdf,.pdf" hidden data-upload-doc="portfolio"></label>'
+    + '<button type="button" class="ad-btn sm ghost" data-doc-preview="portfolio">شوف البورتفوليو الحالي</button>'
+    + (CFG.portfolio.url || CFG.portfolio.name ? '<button type="button" class="ad-btn sm danger" data-doc-reset="portfolio">رجّع الأصلي</button>' : "")
+    + '</div></div>';
+
+  var colorsHtml = '<div class="ad-note">اختار اللون من العجلة أو اكتب كود الـ HEX. التعديل بيظهر فوراً.</div>'
+    + COLOR_LABELS.map(function(pair){
+        return '<div class="ad-color"><label>'+pair[1]+'</label>'
+          + '<span class="hex"><input class="ad-in" dir="ltr" data-path="colors.'+pair[0]+'" data-kind="color" value="'+esc(CFG.colors[pair[0]])+'"></span>'
+          + '<input type="color" data-path="colors.'+pair[0]+'" data-kind="color" value="'+esc(CFG.colors[pair[0]])+'"></div>';
+      }).join("")
+    + '<div class="ad-row" style="margin-top:14px"><button type="button" class="ad-btn ghost" id="adResetColors">رجّع الألوان الأصلية</button></div>';
+
+  var fontsHtml = '<div class="ad-note">مكتبة خطوط عربي وإنجليزي. دوس على أي خط ويتطبق فوراً على الموقع — جرّب وشوف المعاينة.</div>'
+    + '<p class="ad-sec-t">عناوين عربي</p>' + fontGrid("displayAr", AR_FONTS, "نور شُقير", true)
+    + '<p class="ad-sec-t">نصوص عربي</p>' + fontGrid("bodyAr", AR_FONTS, "أهلاً بيك في موقعي، تعالى أفرّجك على شغلي")
+    + '<p class="ad-sec-t">عناوين إنجليزي</p>' + fontGrid("displayEn", EN_FONTS, "NOUR SHOKIER", true)
+    + '<p class="ad-sec-t">نصوص إنجليزي</p>' + fontGrid("bodyEn", EN_FONTS, "Welcome to my portfolio, let me show you")
+    + '<p class="ad-sec-t">خط اللوجو والاسم العملاق</p>' + fontGrid("script", EN_FONTS.concat(AR_FONTS), "Nour Shokier · نور شُقير", true);
+
+  var charHtml = '<p class="ad-sec-t">صورة الكاركتر</p>'
+    + '<div class="ad-card"><h3>الكاركتر الرئيسي (الهيرو)</h3>'
+    + '<img class="ad-thumb" style="aspect-ratio:4/3;object-fit:contain" src="'+esc(CFG.character.hero||"assets/char-front.png")+'" alt="">'
+    + oneField("لينك صورة (اختياري)","character.hero",CFG.character.hero && CFG.character.hero.indexOf("data:")!==0 ? CFG.character.hero : "",{dir:"ltr",ph:"https://…",kind:"character"})
+    + '<div class="ad-row"><label class="ad-btn sm ghost" style="cursor:pointer">ارفع صورة<input type="file" accept="image/*" hidden data-upload="character.hero"></label>'
+    + (CFG.character.hero ? '<button type="button" class="ad-btn sm danger" data-clear-img="character.hero">رجّع الأصلية</button>' : "") + '</div></div>'
+    + '<div class="ad-card"><h3>كاركتر الأقسام (المرشد)</h3>'
+    + '<img class="ad-thumb" style="aspect-ratio:4/3;object-fit:contain" src="'+esc(CFG.character.guide||"assets/char-guide.png")+'" alt="">'
+    + oneField("لينك صورة (اختياري)","character.guide",CFG.character.guide && CFG.character.guide.indexOf("data:")!==0 ? CFG.character.guide : "",{dir:"ltr",ph:"https://…",kind:"character"})
+    + '<div class="ad-row"><label class="ad-btn sm ghost" style="cursor:pointer">ارفع صورة<input type="file" accept="image/*" hidden data-upload="character.guide"></label>'
+    + (CFG.character.guide ? '<button type="button" class="ad-btn sm danger" data-clear-img="character.guide">رجّع الأصلية</button>' : "") + '</div></div>'
+    + '<p class="ad-sec-t">التفاعلات</p>'
+    + switchRow("ماوس الموقع المخصص","الماوس اللي بعيون بدل ماوس الجهاز","settings.cursorOn",CFG.settings.cursorOn)
+    + '<div class="ad-field"><label>لغة الموقع الافتراضية للزائر الجديد</label>'
+    + '<select class="ad-sel" data-path="settings.defaultLang" data-kind="plain">'
+    + '<option value=""'+(CFG.settings.defaultLang===""?" selected":"")+'>إنجليزي (الافتراضي)</option>'
+    + '<option value="ar"'+(CFG.settings.defaultLang==="ar"?" selected":"")+'>عربي</option>'
+    + '<option value="en"'+(CFG.settings.defaultLang==="en"?" selected":"")+'>English</option></select></div>';
+
+  var settingsHtml = '<p class="ad-sec-t">النسخ الاحتياطي</p>'
+    + '<div class="ad-note">التعديلات بتتحفظ على الجهاز والمتصفح ده. نزّل نسخة JSON عشان تحتفظ بيها أو تنقلها لجهاز تاني، واستوردها في أي وقت.</div>'
+    + '<div class="ad-row"><button type="button" class="ad-btn" id="adExport">نزّل نسخة احتياطية JSON</button>'
+    + '<label class="ad-btn ghost" style="cursor:pointer">استورد نسخة<input type="file" accept="application/json,.json" hidden id="adImport"></label></div>'
+    + '<p class="ad-sec-t">كلمة سر الداشبورد</p>'
+    + '<div class="ad-field"><label>كلمة السر الجديدة</label><input class="ad-in" dir="ltr" type="text" id="adNewPass" placeholder="••••••••"></div>'
+    + '<button type="button" class="ad-btn ghost" id="adSavePass">غيّر كلمة السر</button>'
+    + '<p class="ad-sec-t">إعادة تعيين</p>'
+    + '<div class="ad-note">بيرجع الموقع لشكله ونصوصه الأصلية ويمسح كل تعديلاتك من الجهاز ده.</div>'
+    + '<button type="button" class="ad-btn danger" id="adResetAll">رجّع كل حاجة للأصل</button>';
+
+  var tabs = [
+    ["site","الموقع والهوية",siteHtml],["sections","الأقسام والقائمة",sectionsHtml],
+    ["texts","النصوص",textsHtml],["projects","المشاريع",projectsHtml],
+    ["services","الخدمات والأرقام",servicesHtml],["faq","الأسئلة",faqHtml],
+    ["contact","التواصل والسوشيال",contactHtml],["colors","الألوان",colorsHtml],
+    ["fonts","الخطوط",fontsHtml],["character","الكاركتر والتفاعلات",charHtml],
+    ["settings","الإعدادات",settingsHtml]
+  ];
+
+  adminRoot.innerHTML =
+    '<div id="adminScrim"></div>'
+    + '<div id="adminPanel" role="dialog" aria-label="لوحة التحكم">'
+    + '<div class="ad-head"><div style="flex:1"><h2>لوحة التحكم</h2><div class="ad-sub">كل تعديل بيظهر فوراً وبيتحفظ على الجهاز ده</div></div>'
+    + '<button type="button" class="ad-btn" id="adSave" title="احفظ كل التعديلات دلوقتي">حفظ</button>'
+    + '<button type="button" class="ad-icon" id="adPreview" title="معاينة الموقع" aria-label="معاينة الموقع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>'
+    + '<button type="button" class="ad-icon" id="adClose" title="اقفل" aria-label="اقفل">✕</button></div>'
+    + '<div class="ad-tabs">' + tabs.map(function(t,i){
+        return '<button type="button" class="ad-tab'+(i===0?" active":"")+'" data-tab="'+t[0]+'">'+t[1]+'</button>';
+      }).join("") + '</div>'
+    + '<div class="ad-body">' + tabs.map(function(t,i){
+        return '<div class="ad-pane'+(i===0?" active":"")+'" data-pane="'+t[0]+'">'+t[2]+'</div>';
+      }).join("") + '</div>'
+    + '</div><div id="adminToast" role="status"></div>';
+
+  wireAdmin();
+}
+
+function cfgSet(path, val){
+  var parts = path.split("."), o = CFG;
+  for (var i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+  o[parts[parts.length - 1]] = val;
+}
+function cfgGet(path){
+  return path.split(".").reduce(function(o,k){ return o == null ? o : o[k]; }, CFG);
+}
+var rebuildTimer = null;
+function adminApply(kind, path){
+  saveCfg();
+  if (kind === "text"){
+    var p = path.split("."); /* texts.<lang>.<key> */
+    STR[p[1]][p[2]] = cfgGet(path);
+    applyLang(lang, true);
+  } else if (kind === "color" || kind === "character" || kind === "contact" || kind === "cv" || kind === "portfolio"
+      || kind === "site" || kind === "logo" || kind === "nav" || kind === "socials"){
+    applyVisualCfg();
+    applyLang(lang, true);
+  } else if (kind === "switch" || kind === "range" || kind === "plain"){
+    applyVisualCfg();
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  } else {
+    /* structural lists: rebuild after a short pause in typing */
+    clearTimeout(rebuildTimer);
+    rebuildTimer = setTimeout(function(){
+      if (kind === "projects") buildWork(true);
+      else if (kind === "services") buildServices(true);
+      else if (kind === "stats") buildStats(true);
+      else if (kind === "faqs") buildFaqs(true);
+      else if (kind === "marquee") buildMarquee();
+      applyLang(lang, true);
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }, 450);
+  }
+}
+function rebuildAdmin(){
+  adminBuilt = false;
+  var active = adminRoot.querySelector(".ad-tab.active");
+  var tab = active ? active.getAttribute("data-tab") : "site";
+  var body = adminRoot.querySelector(".ad-body");
+  var scroll = body ? body.scrollTop : 0;
+  buildAdmin();
+  var newBody = adminRoot.querySelector(".ad-body");
+  if (newBody) newBody.scrollTop = scroll;
+  adminRoot.querySelectorAll(".ad-tab").forEach(function(t){
+    t.classList.toggle("active", t.getAttribute("data-tab") === tab);
+  });
+  adminRoot.querySelectorAll(".ad-pane").forEach(function(pn){
+    pn.classList.toggle("active", pn.getAttribute("data-pane") === tab);
+  });
+}
+function handleUpload(file, path){
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var max = path === "site.favicon" ? 256 : (path === "logo.img" ? 700 : (path.indexOf("character") === 0 ? 1000 : 1200));
+      var scale = Math.min(1, max / Math.max(img.width, img.height));
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * scale);
+      cv.height = Math.round(img.height * scale);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      var keepPng = path.indexOf("character") === 0 || path === "logo.img" || path === "site.favicon" || file.type === "image/png";
+      var data = keepPng ? cv.toDataURL("image/png") : cv.toDataURL("image/jpeg", 0.82);
+      cfgSet(path, data);
+      saveCfg();
+      applyVisualCfg();
+      if (path.indexOf("projects") === 0){ buildWork(true); applyLang(lang, true); }
+      rebuildAdmin();
+      adminToast("الصورة اترفعت واتطبقت ✓");
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function wireAdmin(){
+  adminRoot.querySelectorAll(".ad-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      adminRoot.querySelectorAll(".ad-tab").forEach(function(t){ t.classList.remove("active"); });
+      adminRoot.querySelectorAll(".ad-pane").forEach(function(pn){ pn.classList.remove("active"); });
+      tab.classList.add("active");
+      adminRoot.querySelector('[data-pane="'+tab.getAttribute("data-tab")+'"]').classList.add("active");
+      adminRoot.querySelector(".ad-body").scrollTop = 0;
+    });
+  });
+  document.getElementById("adClose").addEventListener("click", closeAdmin);
+  document.getElementById("adminScrim").addEventListener("click", function(){
+    if (adminRoot.classList.contains("preview")) adminRoot.classList.remove("preview");
+    else closeAdmin();
+  });
+  document.getElementById("adPreview").addEventListener("click", function(){
+    adminRoot.classList.toggle("preview");
+  });
+
+  adminRoot.querySelectorAll("[data-path]").forEach(function(el){
+    var path = el.getAttribute("data-path"), kind = el.getAttribute("data-kind");
+    if (kind === "switch"){
+      el.addEventListener("click", function(){
+        var next = !cfgGet(path);
+        cfgSet(path, next);
+        el.classList.toggle("on", next);
+        adminApply(kind, path);
+        adminToast(next ? "اتشغّل ✓" : "اتقفل ✓");
+      });
+      return;
+    }
+    el.addEventListener("input", function(){
+      var val = el.value;
+      if (kind === "range") val = parseInt(val, 10) / 100;
+      if (path.indexOf("stats.") === 0 && path.slice(-6) === ".value")
+        val = parseInt(val, 10) || 0;
+      cfgSet(path, val);
+      if (kind === "color"){
+        adminRoot.querySelectorAll('[data-path="'+path+'"]').forEach(function(o){
+          if (o !== el) o.value = val;
+        });
+      }
+      adminApply(kind, path);
+    });
+  });
+
+  adminRoot.querySelectorAll("[data-font]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var slot = btn.getAttribute("data-font-slot");
+      CFG.fonts[slot] = btn.getAttribute("data-font");
+      saveCfg();
+      applyVisualCfg();
+      adminRoot.querySelectorAll('[data-font-slot="'+slot+'"]').forEach(function(b){
+        b.classList.toggle("sel", b === btn);
+      });
+      adminToast("الخط اتطبق: " + CFG.fonts[slot] + " ✓");
+    });
+  });
+
+  adminRoot.querySelectorAll("[data-upload]").forEach(function(inp){
+    inp.addEventListener("change", function(){
+      handleUpload(inp.files[0], inp.getAttribute("data-upload"));
+    });
+  });
+  adminRoot.querySelectorAll("[data-clear-img]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var path = btn.getAttribute("data-clear-img");
+      cfgSet(path, "");
+      saveCfg();
+      applyVisualCfg();
+      if (path.indexOf("projects") === 0){ buildWork(true); applyLang(lang, true); }
+      rebuildAdmin();
+    });
+  });
+
+  adminRoot.querySelectorAll("[data-upload-doc]").forEach(function(inp){
+    inp.addEventListener("change", function(){
+      var kind = inp.getAttribute("data-upload-doc");
+      var file = inp.files[0];
+      if (!file) return;
+      if (file.size > 2500000){ adminToast("الملف كبير أوي — خلّيه أقل من 2.5 ميجا أو حط لينك مباشر"); return; }
+      var reader = new FileReader();
+      reader.onload = function(){
+        CFG[kind].url = reader.result;
+        if (!CFG[kind].name) CFG[kind].name = file.name;
+        saveCfg(); applyVisualCfg(); rebuildAdmin();
+        adminToast(kind === "portfolio" ? "البورتفوليو اترفع واتطبق ✓" : "الـ CV اترفع واتطبق ✓");
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+  adminRoot.querySelectorAll("[data-doc-preview]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      adminRoot.classList.add("preview");
+      openDoc(btn.getAttribute("data-doc-preview"));
+    });
+  });
+  adminRoot.querySelectorAll("[data-doc-reset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var kind = btn.getAttribute("data-doc-reset");
+      CFG[kind].url = ""; CFG[kind].name = "";
+      saveCfg(); applyVisualCfg(); rebuildAdmin();
+      adminToast(kind === "portfolio" ? "البورتفوليو رجع للملف الأصلي ✓" : "الـ CV رجع للملف الأصلي ✓");
+    });
+  });
+
+  function bind(id, fn){ var el = document.getElementById(id); if (el) el.addEventListener("click", fn); }
+  bind("adSave", function(){
+    if (saveCfgNow()) adminToast("اتحفظت كل التعديلات ✓");
+  });
+  function refreshList(list){
+    if (list === "projects") buildWork(true);
+    else if (list === "services") buildServices(true);
+    else if (list === "stats") buildStats(true);
+    else if (list === "faqs") buildFaqs(true);
+    else applyVisualCfg();
+    applyLang(lang, true);
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  function newItem(list){
+    var n = (CFG[list] || []).length + 1;
+    if (list === "projects") return {titleEn:"Project 0"+n,titleAr:"مشروع 0"+n,catEn:"Category · Year",catAr:"التصنيف · السنة",img:"",link:""};
+    if (list === "services") return {titleEn:"New Service",titleAr:"خدمة جديدة",descEn:"",descAr:""};
+    if (list === "stats") return {value:0,labelEn:"New number",labelAr:"رقم جديد",suffix:"+"};
+    if (list === "faqs") return {qEn:"New question?",qAr:"سؤال جديد؟",aEn:"Your answer goes here.",aAr:"إجابتك تتحط هنا."};
+    if (list === "navLinks") return {labelEn:"New link",labelAr:"لينك جديد",href:"#work",show:true};
+    if (list === "socials") return {label:"New link",url:"",show:true};
+    return {};
+  }
+  adminRoot.querySelectorAll("[data-add-list]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var list = btn.getAttribute("data-add-list");
+      CFG[list].push(newItem(list));
+      saveCfg(); refreshList(list); rebuildAdmin();
+      adminToast("اتزاد عنصر جديد — عدّله من آخر كارت ✓");
+    });
+  });
+  adminRoot.querySelectorAll("[data-item-act]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var list = btn.getAttribute("data-list");
+      var i = parseInt(btn.getAttribute("data-index"), 10);
+      var act = btn.getAttribute("data-item-act");
+      var arr = CFG[list];
+      if (!arr || i < 0 || i >= arr.length) return;
+      if (act === "del" && !btn.classList.contains("armed")){
+        btn.classList.add("armed");
+        btn.textContent = "متأكد؟";
+        setTimeout(function(){ btn.classList.remove("armed"); btn.textContent = "احذف"; }, 3000);
+        return;
+      }
+      if (act === "up" && i > 0){ var t1 = arr[i-1]; arr[i-1] = arr[i]; arr[i] = t1; }
+      else if (act === "down" && i < arr.length - 1){ var t2 = arr[i+1]; arr[i+1] = arr[i]; arr[i] = t2; }
+      else if (act === "dup") arr.splice(i + 1, 0, JSON.parse(JSON.stringify(arr[i])));
+      else if (act === "del") arr.splice(i, 1);
+      else return;
+      saveCfg(); refreshList(list); rebuildAdmin();
+      adminToast(act === "del" ? "اتحذف ✓" : act === "dup" ? "اتنسخ ✓" : "اترتّب ✓");
+    });
+  });
+  bind("adResetColors", function(){
+    CFG.colors = cfgDefaults().colors;
+    saveCfg(); applyVisualCfg(); rebuildAdmin();
+    adminToast("الألوان رجعت للأصل ✓");
+  });
+  bind("adExport", function(){
+    var blob = new Blob([JSON.stringify(CFG, null, 2)], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nour-site-backup.json";
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    adminToast("النسخة الاحتياطية نزلت ✓");
+  });
+  var imp = document.getElementById("adImport");
+  if (imp) imp.addEventListener("change", function(){
+    var file = imp.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(reader.result);
+        CFG = cfgMerge(cfgDefaults(), data);
+        localStorage.setItem(CFG_KEY, JSON.stringify(CFG));
+        adminToast("النسخة اتستوردت — بنعيد تحميل الموقع…");
+        setTimeout(function(){ location.reload(); }, 700);
+      } catch(e){ adminToast("الملف ده مش نسخة صالحة"); }
+    };
+    reader.readAsText(file);
+  });
+  bind("adSavePass", function(){
+    var v = document.getElementById("adNewPass").value.trim();
+    if (v.length < 8){ adminToast("كلمة السر قصيرة أوي — 8 حروف على الأقل"); return; }
+    hashPass(v).then(function(h){ CFG.passwordHash = h; saveCfg(); });
+    document.getElementById("adNewPass").value = "";
+    adminToast("كلمة السر اتغيرت ✓");
+  });
+  var resetBtn = document.getElementById("adResetAll");
+  if (resetBtn) resetBtn.addEventListener("click", function(){
+    if (!resetBtn.classList.contains("armed")){
+      resetBtn.classList.add("armed");
+      resetBtn.textContent = "متأكد؟ دوس تاني عشان تمسح كل التعديلات";
+      setTimeout(function(){
+        resetBtn.classList.remove("armed");
+        resetBtn.textContent = "رجّع كل حاجة للأصل";
+      }, 3500);
+      return;
+    }
+    try { localStorage.removeItem(CFG_KEY); } catch(e){}
+    location.reload();
+  });
+}
+
+/* Password verifier: PBKDF2-SHA256, 600k iterations, random salt.
+   A legacy unsalted hash saved on this device by an older build is still
+   accepted once at login, then upgraded to PBKDF2 and re-saved. */
+function b64encode(bytes){
+  var s = "";
+  bytes.forEach(function(b){ s += String.fromCharCode(b); });
+  return btoa(s);
+}
+function b64decode(str){
+  var s = atob(str), out = new Uint8Array(s.length);
+  for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+function derivePass(v, salt, iterations){
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(v), "PBKDF2", false, ["deriveBits"])
+    .then(function(key){
+      return crypto.subtle.deriveBits(
+        { name: "PBKDF2", hash: "SHA-256", salt: salt, iterations: iterations }, key, 256);
+    })
+    .then(function(buf){ return new Uint8Array(buf); });
+}
+function hashPass(v){
+  var salt = crypto.getRandomValues(new Uint8Array(16));
+  return derivePass(v, salt, 600000).then(function(dk){
+    return "pbkdf2$600000$" + b64encode(salt) + "$" + b64encode(dk);
+  });
+}
+function verifyPass(v, stored){
+  if (typeof stored === "string" && stored.indexOf("pbkdf2$") === 0){
+    var parts = stored.split("$");
+    var iterations = parseInt(parts[1], 10) || 600000;
+    var salt, expected;
+    try { salt = b64decode(parts[2]); expected = b64decode(parts[3]); }
+    catch(e){ return Promise.resolve(false); }
+    return derivePass(v, salt, iterations).then(function(dk){
+      if (dk.length !== expected.length) return false;
+      var diff = 0;
+      for (var i = 0; i < dk.length; i++) diff |= dk[i] ^ expected[i];
+      return diff === 0;
+    });
+  }
+  /* legacy verifier saved by an older build on this device */
+  var data = new TextEncoder().encode("nour-admin::" + v);
+  return crypto.subtle.digest("SHA-256", data).then(function(buf){
+    var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+    return hex === stored;
+  });
+}
+function showGate(){
+  adminRoot.innerHTML =
+    '<div id="adminScrim"></div><div class="ad-gate"><div class="ad-gate-card">'
+    + '<div class="lock"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h2>لوحة التحكم</h2>'
+    + '<p>دخّل كلمة السر عشان تعدّل كل حاجة في الموقع: النصوص، المشاريع، الألوان، والخطوط.</p>'
+    + '<input class="ad-in" dir="ltr" type="password" id="adPass" placeholder="كلمة السر" autocomplete="current-password">'
+    + '<div class="ad-err" id="adPassErr"></div>'
+    + '<button type="button" class="ad-btn" id="adLogin" style="width:100%">دخول</button>'
+    + '<button type="button" class="ad-btn ghost" id="adGateClose" style="width:100%;margin-top:10px">رجوع للموقع</button>'
+    + '</div></div><div id="adminToast" role="status"></div>';
+  adminBuilt = false;
+  var input = document.getElementById("adPass");
+  function tryLogin(){
+    var entered = input.value;
+    verifyPass(entered, CFG.passwordHash).then(function(ok){
+    if (ok){
+      if (String(CFG.passwordHash).indexOf("pbkdf2$") !== 0)
+        hashPass(entered).then(function(h){ CFG.passwordHash = h; saveCfg(); });
+      adminAuthed = true;
+      try { sessionStorage.setItem("nour-admin-ok","1"); } catch(e){}
+      buildAdmin();
+      adminToast("أهلاً بيك، عدّل براحتك");
+    } else {
+      document.getElementById("adPassErr").textContent = "كلمة السر غلط، جرّب تاني";
+      input.value = "";
+      input.focus();
+    }
+    });
+  }
+  document.getElementById("adLogin").addEventListener("click", tryLogin);
+  input.addEventListener("keydown", function(e){ if (e.key === "Enter") tryLogin(); });
+  document.getElementById("adGateClose").addEventListener("click", closeAdmin);
+  document.getElementById("adminScrim").addEventListener("click", closeAdmin);
+  setTimeout(function(){ input.focus(); }, 60);
+}
+function openAdmin(){
+  adminRoot.classList.add("open");
+  adminRoot.classList.remove("preview");
+  adminRoot.setAttribute("aria-hidden","false");
+  document.body.classList.add("admin-open");
+  if (adminAuthed) buildAdmin(); else showGate();
+}
+function closeAdmin(){
+  adminRoot.classList.remove("open","preview");
+  adminRoot.setAttribute("aria-hidden","true");
+  document.body.classList.remove("admin-open");
+  if (location.hash === "#admin")
+    history.replaceState(null, "", location.pathname + location.search);
+}
+function adminRoute(){
+  return /\/admin\/?$/.test(location.pathname)
+    || location.hash === "#admin"
+    || /[?&]admin(=|&|$)/.test(location.search);
+}
+window.addEventListener("hashchange", function(){
+  if (location.hash === "#admin") openAdmin();
+  else if (adminRoot.classList.contains("open")) closeAdmin();
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && adminRoot.classList.contains("open")) closeAdmin();
+});
+if (adminRoute()) openAdmin();
+
+})();
+</script>
+</body>
+</html>
