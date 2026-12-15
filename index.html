@@ -1563,7 +1563,7 @@ if (window.gsap && !reduced){
     });
     seq.to(type,{p:1,duration:1,ease:"none",onUpdate:function(){renderType(type.p);}},0)
        .to(".hero-bubble",{opacity:0,y:-46,scale:.96,duration:.24,ease:"power2.in"},1.0)
-       .to(".char-stage",{x:dir*(mobile?22:33)+"vw",yPercent:mobile?4:5,scale:mobile?1.0:1.03,duration:.8},1.02)
+       .to(".char-stage",{x:dir*(mobile?22:33)+"vw",yPercent:mobile?2:0,scale:mobile?0.96:0.95,duration:.8},1.02)
        .to("#charHeroImg",{opacity:0,duration:.45},1.25)
        .to("#charFullImg",{opacity:1,duration:.45},1.25)
        .to(".hero-ghost",{xPercent:dir*6,duration:.8},1.02)
