@@ -423,6 +423,38 @@ footer h2{font-size:clamp(44px,5.8vw,96px);max-width:11ch;margin-bottom:38px}
   [dir="rtl"] .char-stage{padding-right:7vw}
 }
 
+
+/* ---- mobile scroll experience ---- */
+@media(max-width:900px){
+  section{padding:64px 20px}
+  .hero{min-height:100svh}
+  .char-stage{position:absolute;inset:0;margin:0;padding:0;justify-content:center;align-items:flex-end}
+  .char-anchor{height:min(60svh,540px)}
+  .hero-bubble{top:104px;right:12px;left:auto;max-width:56vw;font-size:22px}
+  .hero-bottom{position:relative;z-index:3;margin-top:auto;gap:14px;padding:0 20px 26px}
+  .hero h1{font-size:16.5vw}
+  .cv-link{font-size:12px;padding:11px 15px}
+  .hero-role{font-size:10.5px;padding:10px 15px}
+  .hero-side p{font-size:15.5px}
+  .hero-meta{font-size:12px;margin-bottom:12px}
+  .about{padding:64px 20px 0}
+  .about h2{font-size:11.5vw;margin:18px 0 26px}
+  .about-row p{font-size:17px}
+  .about .guide{margin-top:26px;justify-content:flex-end}
+  .about .guide-char img{height:48svh}
+  .about .bubble{font-size:21px;max-width:58vw;margin-bottom:12svh}
+  .work{padding:56px 20px}
+  .work .sec-head{flex-direction:column;align-items:flex-start;min-height:0;gap:10px}
+  .sec-head h2{font-size:17vw}
+  .work .guide{flex-direction:row-reverse;align-items:center;margin-top:18px}
+  .work .guide-char img{height:46svh}
+  .work .bubble{font-size:21px;max-width:58vw;margin-bottom:10svh}
+  .guide-char img{height:190px}
+  .bubble{font-size:21px;max-width:60vw}
+  footer{padding:64px 20px 28px}
+  footer h2{font-size:12vw}
+}
+
 /* ---------- admin dashboard ---------- */
 body.admin-open{overflow:hidden}
 body.admin-open #cursor{display:none!important}
