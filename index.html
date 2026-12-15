@@ -80,7 +80,7 @@ section,footer{position:relative}
 
 /* CV links + viewer */
 .cv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;max-width:680px}
-.cv-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:11px 16px;position:relative;background:rgba(6,9,19,.28);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.cv-link{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:16px 24px;position:relative;background:rgba(6,9,19,.28);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
 .cv-link:hover{background:#fff;color:var(--ink);border-color:#fff}
 .cv-link svg{flex:none}
 .cv-link.dl{color:var(--cream);background:rgba(255,255,255,.14)}
@@ -224,13 +224,13 @@ html.js .bubble.bubble-in{opacity:1;transform:scale(1) rotate(0);pointer-events:
 .hero-bubble{position:absolute;z-index:4;left:calc(50% + clamp(70px,9vw,150px));top:17%;margin-bottom:0;max-width:320px}
 .hero-bubble::after{bottom:auto;top:34px}
 .hero-bottom{position:relative;z-index:3;margin-top:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end;padding:0 var(--pad) clamp(28px,4.5vh,52px)}
-.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:18px}
-.hero h1{font-size:clamp(52px,7.6vw,124px)}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:20px;font-size:15px}
+.hero h1{font-size:clamp(72px,10.2vw,188px);line-height:.94}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line>span{display:block;will-change:transform}
 .hero h1 .outline{color:transparent;-webkit-text-stroke:2px #fff}
 .hero-side{justify-self:start;max-width:640px;padding-bottom:6px}
-.hero-role{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 18px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
+.hero-role{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:14px 26px;font-size:15px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
 .hero-role i{width:8px;height:8px;border-radius:50%;background:#7dff8a;animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(125,255,138,.55)}50%{box-shadow:0 0 0 7px rgba(125,255,138,0)}}
 .hero-side p{font-size:clamp(16px,1.35vw,19px);line-height:1.55;font-weight:500}
