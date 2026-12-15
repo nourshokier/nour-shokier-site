@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <script>document.documentElement.className += " js";</script>
-<link rel="icon" id="faviconLink" href="data:,">
+<link rel="icon" id="faviconLink" href="assets/favicon.png">
+<meta name="theme-color" content="#060913">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nour Shokier — Senior Graphic Designer">
+<meta property="og:description" content="Brand identities, social media campaigns and packaging by Nour Shokier, Senior Graphic Designer & Team Leader.">
+<meta property="og:url" content="https://nour-shokier.pages.dev/">
+<meta property="og:image" content="https://nour-shokier.pages.dev/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>Nour Shokier — Senior Graphic Designer</title>
 <meta name="description" id="metaDesc" content="Portfolio of Nour Shokier, Senior Graphic Designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,7 +80,7 @@ section,footer{position:relative}
 
 /* CV links + viewer */
 .cv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;max-width:680px}
-.cv-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:11px 16px;position:relative;background:rgba(25,4,4,.28);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.cv-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:11px 16px;position:relative;background:rgba(6,9,19,.28);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
 .cv-link:hover{background:#fff;color:var(--ink);border-color:#fff}
 .cv-link svg{flex:none}
 .cv-link.dl{color:var(--cream);background:rgba(255,255,255,.14)}
@@ -163,7 +170,7 @@ body.admin-open #waFloat,body.cv-open #waFloat{display:none}
 
 /* nav */
 nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--pad);transition:background .4s,padding .4s,color .4s;color:#fff}
-nav.scrolled{background:rgba(25,4,4,.96);padding-top:14px;padding-bottom:14px}
+nav.scrolled{background:rgba(6,9,19,.96);padding-top:14px;padding-bottom:14px}
 .logo{font-family:var(--font-script);font-size:clamp(24px,2.6vw,34px);font-weight:700;line-height:.9;transform:rotate(-3deg)}
 .logo small{display:block;font-family:var(--font-body-en);font-size:9px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;transform:rotate(3deg);margin-top:2px}
 .nav-links{display:flex;gap:clamp(18px,2.4vw,38px);white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
@@ -551,7 +558,7 @@ body.cursor-off #cursor{display:none!important}
     </div>
     <div class="hero-side" data-hero>
       <span class="hero-role"><i></i><span data-i18n="role">Senior Graphic Designer</span></span>
-      <p data-i18n="intro">Your intro goes here — one or two lines about what you design and who you design it for.</p>
+      <p data-i18n="intro">I build brand identities, social media campaigns and packaging that turn business goals into clear, memorable visuals.</p>
       <div class="hero-clock"><b data-i18n="localTime">Local time</b>&nbsp;<span id="clock">00 : 00 : 00</span></div>
       <a class="btn magnetic" href="#work"><span data-i18n="seeWork">See the work</span> <span class="arr">↗</span></a>
     </div>
@@ -561,7 +568,7 @@ body.cursor-off #cursor{display:none!important}
 <!-- ABOUT -->
 <section class="about" id="about">
   <p class="eyebrow reveal" data-i18n="aboutEyebrow">About</p>
-  <h2 class="display reveal" data-i18n="aboutH2">Your headline <span class="dim">goes right here,</span> big and bold.</h2>
+  <h2 class="display reveal" data-i18n="aboutH2">Design that makes brands <span class="dim">impossible</span> to ignore.</h2>
   <div class="about-row">
     <div class="reveal">
       <p data-i18n="aboutP">A short paragraph about you — your experience, your style, and how you work with clients.</p>
@@ -667,7 +674,7 @@ body.cursor-off #cursor{display:none!important}
       </div>
       <div>
         <h4 data-i18n="footHello">Say hello</h4>
-        <span id="footEmail">your@email.com</span><span data-i18n="cityRemote">Your city &amp; remote</span>
+        <a id="footEmail" href="mailto:nourshokier1@gmail.com">nourshokier1@gmail.com</a><span data-i18n="cityRemote">Cairo, Egypt &amp; remote</span>
       </div>
     </div>
   </div>
@@ -745,7 +752,7 @@ function cfgDefaults(){
       {qEn:"What do I get at the end?",qAr:"هستلم إيه في الآخر؟",aEn:"Final production-ready files for print and digital, plus the source files we agree on, organized and ready to use.",aAr:"ملفات نهائية جاهزة للطباعة والديجيتال، بالإضافة لملفات المصدر اللي نتفق عليها، مترتبة وجاهزة للاستخدام."}],
     marqueeEn:"Brand Identity, Social Media, Packaging, Typography, Art Direction, Motion",
     marqueeAr:"هوية بصرية, سوشيال ميديا, باكدجينج, تيبوغرافي, إخراج فني, موشن",
-    contact: { email:"nourshokier1@gmail.com", behance:"", instagram:"", linkedin:"", whatsapp:"https://wa.me/201129887675" },
+    contact: { email:"nourshokier1@gmail.com", behance:"https://www.behance.net/nourshokier1", instagram:"", linkedin:"https://www.linkedin.com/in/nourshokier1", whatsapp:"https://wa.me/201129887675" },
     site: { titleEn:"Nour Shokier — Senior Graphic Designer", titleAr:"نور شُقير — سينيور جرافيك ديزاينر",
       descEn:"Portfolio of Nour Shokier, Senior Graphic Designer.", descAr:"بورتفوليو نور شُقير، سينيور جرافيك ديزاينر.", favicon:"" },
     logo: { img:"", alt:"Nour Shokier" },
@@ -757,9 +764,9 @@ function cfgDefaults(){
       {labelEn:"Services",labelAr:"الخدمات",href:"#services",show:true},
       {labelEn:"FAQ",labelAr:"الأسئلة",href:"#faq",show:true}],
     socials: [
-      {label:"Behance",url:"",show:true},
+      {label:"Behance",url:"https://www.behance.net/nourshokier1",show:true},
       {label:"Instagram",url:"",show:true},
-      {label:"LinkedIn",url:"",show:true},
+      {label:"LinkedIn",url:"https://www.linkedin.com/in/nourshokier1",show:true},
       {label:"WhatsApp",url:"https://wa.me/201129887675",show:true}],
     character: { hero:"", guide:"" },
     cv: { url:"", name:"" },
@@ -781,6 +788,14 @@ var CFG = cfgDefaults();
 try {
   var savedCfg = localStorage.getItem(CFG_KEY);
   if (savedCfg) CFG = cfgMerge(cfgDefaults(), JSON.parse(savedCfg));
+} catch(e){}
+try { /* drop old placeholder texts saved by earlier versions */
+  ["en","ar"].forEach(function(L){
+    var t = (CFG.texts || {})[L] || {};
+    Object.keys(t).forEach(function(k){
+      if (typeof t[k] === "string" && /goes here|go right here|Empty slot|مكان فاضي|يتحط هنا|تتحط هنا|Your city|مدينتك/.test(t[k])) delete t[k];
+    });
+  });
 } catch(e){}
 try { /* legacy saved social fields move into the editable socials list */
   var ct0 = CFG.contact || {};
@@ -890,7 +905,7 @@ function applyVisualCfg(){
   });
   var ct = CFG.contact;
   var fe = document.getElementById("footEmail");
-  if (fe) fe.textContent = ct.email || "your@email.com";
+  if (fe){ fe.textContent = ct.email || "your@email.com"; fe.href = ct.email ? "mailto:"+ct.email : "#contact"; }
   var sb = document.getElementById("startProjectBtn");
   if (sb) sb.href = ct.email ? "mailto:"+ct.email : "mailto:";
   var note = document.getElementById("slotEmailNote");
@@ -1350,10 +1365,10 @@ function bubbleFinish(st){
   }, 1300);
 }
 function bubbleDelay(ch){
-  if (".!?؟…".indexOf(ch) > -1) return 280;
-  if (",;:،".indexOf(ch) > -1) return 160;
+  if (".!?؟…".indexOf(ch) > -1) return 120;
+  if (",;:،".indexOf(ch) > -1) return 70;
   if (ch === " ") return 16;
-  return 21 + Math.random() * 19;
+  return 8 + Math.random() * 8;
 }
 function bubbleSchedule(st, delay){
   var token = st.token;
