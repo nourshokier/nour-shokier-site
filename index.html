@@ -1606,8 +1606,11 @@ document.getElementById("toTop").addEventListener("click",function(){
   window.scrollTo({top:0,behavior: reduced ? "auto" : "smooth"});
 });
 
-if (window.gsap && !reduced){
+if (window.gsap){
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ignoreMobileResize:true});
+  if (window.innerWidth < 760) ScrollTrigger.normalizeScroll(true);
+  window.addEventListener("load",function(){ ScrollTrigger.refresh(); });
 
   /* hero entrance */
   gsap.timeline({defaults:{ease:"power4.out"}})
