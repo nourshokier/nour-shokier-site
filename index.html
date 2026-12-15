@@ -1449,8 +1449,9 @@ function initBubbles(){
     entries.forEach(function(entry){
       var st = entry.target._bubbleState;
       if (!st) return;
+      if (entry.target.id === "heroBubble") return; /* scroll sequence drives it */
       if (entry.intersectionRatio >= 0.35 && !st.active){
-        bubbleType(st, entry.target.id === "heroBubble" ? 550 : 70);
+        bubbleType(st, 70);
       } else if (entry.intersectionRatio <= 0.08 && st.active){
         bubbleReset(st);
       }
@@ -1523,16 +1524,50 @@ if (window.gsap && !reduced){
   /* hero entrance */
   gsap.timeline({defaults:{ease:"power4.out"}})
     .from("#nav",{y:-40,opacity:0,duration:.9},.1)
-    .from(".char-stage",{opacity:0,duration:1,ease:"power2.out"},.15)
-    .from(".hero h1 .line>span",{yPercent:115,duration:1.05,stagger:.12},.45)
-    .from("[data-hero]",{y:34,opacity:0,duration:.9,stagger:.14},.75)
     .from(".hero-ghost",{opacity:0,xPercent:-46,duration:1.4},.3);
 
-  /* hero text parallax on scroll — the character stays anchored */
-  gsap.to(".hero-bottom",{y:-60,opacity:.15,ease:"none",
-    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
-  gsap.to(".hero-ghost",{xPercent:6,ease:"none",
-    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  /* ---- scroll-driven hero sequence ----
+     1) character big on one side, bubble types as you scroll
+     2) bubble fades, character moves to the other side
+     3) name + info appear opposite him, then normal scrolling */
+  (function(){
+    var rtl = document.documentElement.dir === "rtl";
+    var dir = rtl ? -1 : 1;
+    var mobile = window.innerWidth < 760;
+    var bubbleEl = document.getElementById("heroBubble");
+    var st = bubbleEl && bubbleEl._bubbleState;
+    if (st){ st.active = true; bubbleStop(st); }
+    function renderType(p){
+      if (!st) return;
+      st.count = Math.round(p * st.parts.length);
+      st.done = p >= 1;
+      bubbleRender(st);
+      bubbleEl.classList.add("bubble-in");
+      bubbleEl.classList.toggle("typing", p > 0 && p < 1);
+    }
+    renderType(0);
+    gsap.set(".char-stage",{x:dir*(mobile?-16:-30)+"vw",scale:mobile?1.05:1.22,transformOrigin:"50% 100%"});
+    gsap.set(".hero-bubble",{opacity:1,maxWidth:mobile?260:440,fontSize:mobile?23:31});
+    if(!mobile) gsap.set(".hero-bottom",{width:"min(780px,63vw)"});
+    gsap.set(".hero-bottom",{opacity:0,y:56,pointerEvents:"none"});
+    var type = {p:0};
+    var seq = gsap.timeline({
+      defaults:{ease:"power2.inOut"},
+      scrollTrigger:{trigger:".hero",start:"top top",end:"+="+(mobile?150:185)+"%",
+        scrub:0.6,pin:true,anticipatePin:1,
+        onUpdate:function(self){
+          gsap.set(".hero-bottom",{pointerEvents:self.progress>0.86?"auto":"none"});
+        }}
+    });
+    seq.to(type,{p:1,duration:1,ease:"none",onUpdate:function(){renderType(type.p);}},0)
+       .to(".hero-bubble",{opacity:0,y:-46,scale:.96,duration:.28,ease:"power2.in"},1.04)
+       .to(".char-stage",{x:dir*(mobile?22:33)+"vw",scale:mobile?1:1.08,duration:.95},1.08)
+       .to(".hero-ghost",{xPercent:dir*6,duration:.95},1.08)
+       .to(".hero-bottom",{opacity:1,y:0,duration:.55,ease:"power3.out"},1.92)
+       .fromTo(".hero h1 .line>span",{yPercent:115},{yPercent:0,duration:.55,stagger:.1,ease:"power4.out"},1.92)
+       .fromTo("[data-hero]",{y:34,opacity:0},{y:0,opacity:1,duration:.5,stagger:.12,ease:"power3.out"},2.0)
+       .to({},{duration:.25});
+  })();
 
   /* section reveals */
   gsap.utils.toArray(".reveal").forEach(function(el){
