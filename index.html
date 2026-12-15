@@ -190,7 +190,7 @@ nav .btn{padding:13px 18px}
 .hero-ghost{position:absolute;top:13%;left:50%;transform:translateX(-50%);font-family:var(--font-display-en);font-size:clamp(120px,26vw,420px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);white-space:nowrap;pointer-events:none;user-select:none}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 1.7px);background-size:26px 26px;mask-image:radial-gradient(70% 60% at 50% 38%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(70% 60% at 50% 38%,#000 30%,transparent 78%);pointer-events:none}
 .char-stage{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-top:0;pointer-events:none}
-.char-anchor{position:relative;height:min(88svh,920px);aspect-ratio:611/1866}
+.char-anchor{position:relative;height:min(94svh,980px);aspect-ratio:611/1082}
 .char-fixed{position:absolute;inset:0}
 .char-fixed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 
@@ -537,7 +537,7 @@ body.cursor-off #cursor{display:none!important}
     <div class="char-anchor" id="charAnchor">
       <div class="char-shadow" id="charShadow" aria-hidden="true"></div>
       <div class="char-fixed">
-        <img id="charHeroImg" src="assets/char-front.png" alt="Full-body character of Nour Shokier" fetchpriority="high" decoding="async">
+        <img id="charHeroImg" src="assets/char-upper.png" alt="Character of Nour Shokier" fetchpriority="high" decoding="async">
       </div>
     </div>
   </div>
@@ -900,7 +900,7 @@ function applyVisualCfg(){
   r.setProperty("--font-script", '"'+f.script+'",cursive');
   document.body.classList.toggle("cursor-off", !CFG.settings.cursorOn);
   var heroImg = document.getElementById("charHeroImg");
-  if (heroImg) heroImg.src = CFG.character.hero || "assets/char-front.png";
+  if (heroImg) heroImg.src = CFG.character.hero || "assets/char-upper.png";
   document.querySelectorAll(".char-guide-img").forEach(function(im){
     im.src = CFG.character.guide || "assets/char-guide.png";
   });
@@ -1547,14 +1547,14 @@ if (window.gsap && !reduced){
       bubbleEl.classList.toggle("typing", p > 0 && p < 1);
     }
     renderType(0);
-    gsap.set(".char-stage",{x:dir*(mobile?-16:-30)+"vw",yPercent:mobile?6:13,scale:mobile?1.0:1.18,transformOrigin:"50% 100%"});
-    gsap.set(".hero-bubble",{opacity:1,left:mobile?"auto":"31vw",top:mobile?"118px":"23%",width:mobile?"auto":"min(540px,46vw)",maxWidth:mobile?260:540,fontSize:mobile?23:32});
+    gsap.set(".char-stage",{x:dir*(mobile?-16:-30)+"vw",yPercent:mobile?2:2,scale:mobile?1.0:1.0,transformOrigin:"50% 100%"});
+    gsap.set(".hero-bubble",{opacity:1,left:mobile?"auto":"31vw",top:mobile?"118px":"23%",width:mobile?"auto":"min(660px,54vw)",maxWidth:mobile?260:660,fontSize:mobile?24:40});
     if(!mobile) gsap.set(".hero-bottom",{width:"min(920px,63vw)",gridTemplateColumns:"1fr",gap:"18px"});
     gsap.set(".hero-bottom",{opacity:0,y:56,pointerEvents:"none"});
     var type = {p:0};
     var seq = gsap.timeline({
       defaults:{ease:"power2.inOut"},
-      scrollTrigger:{trigger:".hero",start:"top top",end:"+="+(mobile?150:185)+"%",
+      scrollTrigger:{trigger:".hero",start:"top top",end:"+="+(mobile?200:265)+"%",
         scrub:0.6,pin:true,anticipatePin:1,
         onUpdate:function(self){
           gsap.set(".hero-bottom",{pointerEvents:self.progress>0.86?"auto":"none"});
@@ -1562,7 +1562,7 @@ if (window.gsap && !reduced){
     });
     seq.to(type,{p:1,duration:1,ease:"none",onUpdate:function(){renderType(type.p);}},0)
        .to(".hero-bubble",{opacity:0,y:-46,scale:.96,duration:.24,ease:"power2.in"},1.0)
-       .to(".char-stage",{x:dir*(mobile?22:33)+"vw",yPercent:mobile?10:21,scale:mobile?1.0:1.18,duration:.8},1.02)
+       .to(".char-stage",{x:dir*(mobile?22:33)+"vw",yPercent:mobile?3:4,scale:mobile?1.0:1.06,duration:.8},1.02)
        .to(".hero-ghost",{xPercent:dir*6,duration:.8},1.02)
        .to(".hero-bottom",{opacity:1,y:0,duration:.5,ease:"power3.out"},1.58)
        .fromTo(".hero h1 .line>span",{yPercent:115},{yPercent:0,duration:.5,stagger:.1,ease:"power4.out"},1.58)
