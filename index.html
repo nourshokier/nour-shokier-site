@@ -1601,7 +1601,7 @@ if (window.gsap && !reduced){
     }
     render();
     gsap.to(type,{p:1,ease:"none",onUpdate:render,
-      scrollTrigger:{trigger:".about",start:"top 85%",end:"top 15%",scrub:0.5}});
+      scrollTrigger:{trigger:".about",start:"top top",end:"+="+(window.innerWidth<760?90:120)+"%",scrub:0.5,pin:true,anticipatePin:1}});
   })();
 
   /* section reveals */
