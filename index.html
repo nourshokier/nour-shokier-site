@@ -271,6 +271,14 @@ section{padding:clamp(84px,12vh,150px) var(--pad)}
 .work{background:var(--work-bg);color:#fff;padding-top:72px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:clamp(40px,6vh,72px)}
 .sec-head h2{font-size:clamp(44px,6vw,96px)}
+
+.work .sec-head{flex-direction:row-reverse;align-items:center;min-height:78svh}
+.work .guide{flex-direction:row-reverse;align-items:center}
+.work .guide-char img{height:min(78svh,780px);width:auto;display:block}
+.work .bubble{font-size:29px;max-width:440px;margin-bottom:14svh}
+.work .bubble::after{right:auto;left:-9px}
+#workBubble .bubble-ghost{display:none}
+@media(max-width:900px){.work .sec-head{flex-direction:column-reverse;min-height:0}.work .guide-char img{height:48svh}.work .bubble{font-size:23px;margin-bottom:8svh}}
 .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px) clamp(20px,2.6vw,40px)}
 .project{display:block}
 .cover{position:relative;aspect-ratio:4/3.1;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#0b1528,#070d1a);border:1.5px dashed rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:border-color .35s,transform .5s cubic-bezier(.22,1,.36,1)}
@@ -605,8 +613,8 @@ body.cursor-off #cursor{display:none!important}
       <a class="btn magnetic reveal" href="#contact" style="margin-top:30px"><span data-i18n="allProjects">All projects</span> <span class="arr">↗</span></a>
     </div>
     <div class="guide">
-      <div class="bubble"><span class="bubble-text" data-i18n="bubbleWork">These are selections from my work. Every project has an idea behind it, and every design is made to catch the eye and deliver the message.</span></div>
-      <div class="guide-char"><img class="char-guide-img" src="assets/char-guide.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+      <div class="bubble" id="workBubble"><span class="bubble-text" data-i18n="bubbleWork">These are selections from my work. Every project has an idea behind it, and every design is made to catch the eye and deliver the message.</span></div>
+      <div class="guide-char"><img class="char-work-img" src="assets/char-front.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
     </div>
   </div>
   <div class="work-grid" id="workGrid"></div>
@@ -1463,7 +1471,7 @@ function initBubbles(){
     entries.forEach(function(entry){
       var st = entry.target._bubbleState;
       if (!st) return;
-      if (entry.target.id === "heroBubble" || entry.target.id === "aboutBubble") return; /* scroll drives it */
+      if (entry.target.id === "heroBubble" || entry.target.id === "aboutBubble" || entry.target.id === "workBubble") return; /* scroll drives it */
       if (entry.intersectionRatio >= 0.35 && !st.active){
         bubbleType(st, 70);
       } else if (entry.intersectionRatio <= 0.08 && st.active){
@@ -1602,6 +1610,23 @@ if (window.gsap && !reduced){
     render();
     gsap.to(type,{p:1,ease:"none",onUpdate:render,
       scrollTrigger:{trigger:".about",start:"top top",end:"+="+(window.innerWidth<760?90:120)+"%",scrub:0.5,pin:true,anticipatePin:1}});
+  })();
+  (function(){
+    var el = document.getElementById("workBubble");
+    var st = el && el._bubbleState;
+    if (!st) return;
+    st.active = true; bubbleStop(st);
+    var type = {p:0};
+    function render(){
+      st.count = Math.round(type.p * st.parts.length);
+      st.done = type.p >= 1;
+      bubbleRender(st);
+      el.classList.add("bubble-in");
+      el.classList.toggle("typing", type.p > 0 && type.p < 1);
+    }
+    render();
+    gsap.to(type,{p:1,ease:"none",onUpdate:render,
+      scrollTrigger:{trigger:".work",start:"top top",end:"+="+(window.innerWidth<760?80:110)+"%",scrub:0.5,pin:true,anticipatePin:1}});
   })();
 
   /* section reveals */
