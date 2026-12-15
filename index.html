@@ -1547,8 +1547,8 @@ if (window.gsap && !reduced){
       bubbleEl.classList.toggle("typing", p > 0 && p < 1);
     }
     renderType(0);
-    gsap.set(".char-stage",{x:dir*(mobile?-16:-30)+"vw",yPercent:mobile?4:6,scale:mobile?0.95:1.05,transformOrigin:"50% 100%"});
-    gsap.set(".hero-bubble",{opacity:1,maxWidth:mobile?260:410,fontSize:mobile?23:30});
+    gsap.set(".char-stage",{x:dir*(mobile?-16:-30)+"vw",yPercent:mobile?6:13,scale:mobile?1.0:1.18,transformOrigin:"50% 100%"});
+    gsap.set(".hero-bubble",{opacity:1,left:mobile?"auto":"37vw",top:mobile?"118px":"23%",width:mobile?"auto":"min(540px,46vw)",maxWidth:mobile?260:540,fontSize:mobile?23:32});
     if(!mobile) gsap.set(".hero-bottom",{width:"min(720px,58vw)",gridTemplateColumns:"1fr",gap:"18px"});
     gsap.set(".hero-bottom",{opacity:0,y:56,pointerEvents:"none"});
     var type = {p:0};
