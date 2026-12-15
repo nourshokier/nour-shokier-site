@@ -1634,6 +1634,34 @@ if (window.gsap && !reduced){
       bubbleEl.classList.toggle("typing", p > 0 && p < 1);
     }
     renderType(0);
+    if (mobile){
+      /* mobile: section by section, nothing overlapping
+         1) character appears at the side  2) bubble types with scroll
+         3) details appear one by one on the left */
+      gsap.set(".char-stage",{x:dir*42+"vw",opacity:0,scale:.9,transformOrigin:"50% 100%"});
+      gsap.set(".hero-bubble",{opacity:0,y:24,top:"96px",right:"14px",left:"auto",width:"54vw",maxWidth:"54vw",fontSize:20});
+      gsap.set(".hero-bottom",{opacity:1,y:0,pointerEvents:"none"});
+      var details = [".hero-meta",".hero h1",".cv-link",".hero-role",".hero-side p",".hero-clock",".hero-side .btn"];
+      details.forEach(function(sel){ gsap.set(sel,{opacity:0,y:26}); });
+      var mtype = {p:0};
+      var mseq = gsap.timeline({defaults:{ease:"power2.inOut"},
+        scrollTrigger:{trigger:".hero",start:"top top",end:"+=340%",scrub:0.6,pin:true,anticipatePin:1,
+          onUpdate:function(self){ gsap.set(".hero-bottom",{pointerEvents:self.progress>0.92?"auto":"none"}); }}});
+      mseq.to(".char-stage",{x:dir*24+"vw",opacity:1,duration:.55,ease:"power3.out"},0)
+        .to(".hero-bubble",{opacity:1,y:0,duration:.3,ease:"power3.out"},.6)
+        .to(mtype,{p:1,duration:1,ease:"none",onUpdate:function(){renderType(mtype.p);}},.75)
+        .to(".hero-bubble",{opacity:0,y:-34,duration:.3,ease:"power2.in"},1.95)
+        .to(".char-stage",{x:dir*29+"vw",scale:.8,duration:.5},2.0)
+        .to("#charHeroImg",{opacity:0,duration:.35},2.15)
+        .to("#charFullImg",{opacity:1,duration:.35},2.15);
+      var t = 2.55;
+      details.forEach(function(sel){
+        mseq.to(sel,{opacity:1,y:0,duration:.32,ease:"power3.out",stagger:.14},t);
+        t += (sel === ".cv-link" ? .62 : .34);
+      });
+      mseq.to({},{duration:.3});
+      return;
+    }
     gsap.set(".char-stage",{x:dir*(mobile?-23:-30)+"vw",yPercent:mobile?2:2,scale:mobile?1.0:1.0,transformOrigin:"50% 100%"});
     gsap.set(".hero-bubble",{opacity:1,left:mobile?"auto":"31vw",top:mobile?"118px":"23%",width:mobile?"auto":"min(660px,54vw)",maxWidth:mobile?260:660,fontSize:mobile?24:40});
     if(!mobile) gsap.set(".hero-bottom",{width:"min(920px,63vw)",gridTemplateColumns:"1fr",gap:"18px"});
