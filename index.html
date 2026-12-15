@@ -229,7 +229,7 @@ html.js .bubble.bubble-in{opacity:1;transform:scale(1) rotate(0);pointer-events:
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line>span{display:block;will-change:transform}
 .hero h1 .outline{color:transparent;-webkit-text-stroke:2px #fff}
-.hero-side{justify-self:end;max-width:520px;padding-bottom:6px}
+.hero-side{justify-self:start;max-width:640px;padding-bottom:6px}
 .hero-role{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 18px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
 .hero-role i{width:8px;height:8px;border-radius:50%;background:#7dff8a;animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(125,255,138,.55)}50%{box-shadow:0 0 0 7px rgba(125,255,138,0)}}
@@ -1548,8 +1548,8 @@ if (window.gsap && !reduced){
     }
     renderType(0);
     gsap.set(".char-stage",{x:dir*(mobile?-16:-30)+"vw",yPercent:mobile?6:13,scale:mobile?1.0:1.18,transformOrigin:"50% 100%"});
-    gsap.set(".hero-bubble",{opacity:1,left:mobile?"auto":"37vw",top:mobile?"118px":"23%",width:mobile?"auto":"min(540px,46vw)",maxWidth:mobile?260:540,fontSize:mobile?23:32});
-    if(!mobile) gsap.set(".hero-bottom",{width:"min(720px,58vw)",gridTemplateColumns:"1fr",gap:"18px"});
+    gsap.set(".hero-bubble",{opacity:1,left:mobile?"auto":"31vw",top:mobile?"118px":"23%",width:mobile?"auto":"min(540px,46vw)",maxWidth:mobile?260:540,fontSize:mobile?23:32});
+    if(!mobile) gsap.set(".hero-bottom",{width:"min(920px,63vw)",gridTemplateColumns:"1fr",gap:"18px"});
     gsap.set(".hero-bottom",{opacity:0,y:56,pointerEvents:"none"});
     var type = {p:0};
     var seq = gsap.timeline({
@@ -1562,7 +1562,7 @@ if (window.gsap && !reduced){
     });
     seq.to(type,{p:1,duration:1,ease:"none",onUpdate:function(){renderType(type.p);}},0)
        .to(".hero-bubble",{opacity:0,y:-46,scale:.96,duration:.24,ease:"power2.in"},1.0)
-       .to(".char-stage",{x:dir*(mobile?22:33)+"vw",yPercent:mobile?8:17,scale:mobile?1.0:1.3,duration:.8},1.02)
+       .to(".char-stage",{x:dir*(mobile?22:33)+"vw",yPercent:mobile?10:21,scale:mobile?1.0:1.18,duration:.8},1.02)
        .to(".hero-ghost",{xPercent:dir*6,duration:.8},1.02)
        .to(".hero-bottom",{opacity:1,y:0,duration:.5,ease:"power3.out"},1.58)
        .fromTo(".hero h1 .line>span",{yPercent:115},{yPercent:0,duration:.5,stagger:.1,ease:"power4.out"},1.58)
