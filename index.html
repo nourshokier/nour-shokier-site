@@ -276,7 +276,7 @@ section{padding:clamp(84px,12vh,150px) var(--pad)}
 .work .sec-head{flex-direction:row-reverse;align-items:center;min-height:78svh}
 .work .guide{flex-direction:row-reverse;align-items:center}
 .work .guide-char img{height:min(78svh,780px);width:auto;display:block}
-.work .bubble{font-size:29px;max-width:440px;margin-bottom:14svh}
+.work .bubble{font-size:29px;max-width:520px;min-width:340px;margin-bottom:14svh}
 .work .bubble::after{right:auto;left:-9px}
 #workBubble .bubble-ghost{display:none}
 @media(max-width:900px){.work .sec-head{flex-direction:column-reverse;min-height:0}.work .guide-char img{height:48svh}.work .bubble{font-size:23px;margin-bottom:8svh}}
@@ -1720,29 +1720,26 @@ if (window.gsap){
       });
       return;
     }
-    gsap.set(".char-stage",{x:dir*(mobile?-23:-30)+"vw",yPercent:mobile?2:2,scale:mobile?1.0:1.0,transformOrigin:"50% 100%"});
-    gsap.set(".hero-bubble",{opacity:1,left:mobile?"auto":"31vw",top:mobile?"118px":"23%",width:mobile?"auto":"min(660px,54vw)",maxWidth:mobile?260:660,fontSize:mobile?24:40});
-    if(!mobile) gsap.set(".hero-bottom",{width:"min(920px,63vw)",gridTemplateColumns:"1fr",gap:"18px"});
-    gsap.set(".hero-bottom",{opacity:0,y:56,pointerEvents:"none"});
+    /* natural scroll everywhere: no pinning.
+       Character at his side, bubble types with scroll,
+       details appear one by one with scroll. */
+    gsap.set(".char-stage",{x:dir*33+"vw",yPercent:0,scale:.95,transformOrigin:"50% 100%"});
+    gsap.set("#charHeroImg",{opacity:0});
+    gsap.set("#charFullImg",{opacity:1});
+    gsap.set(".hero-bubble",{opacity:1,left:"45vw",top:"13%",width:"min(480px,34vw)",maxWidth:480,fontSize:29});
+    gsap.set(".hero-bottom",{width:"min(920px,63vw)",gridTemplateColumns:"1fr",gap:"18px",opacity:1,y:0,pointerEvents:"auto"});
     var type = {p:0};
-    var seq = gsap.timeline({
-      defaults:{ease:"power2.inOut"},
-      scrollTrigger:{trigger:".hero",start:"top top",end:"+="+(mobile?200:265)+"%",
-        scrub:0.6,pin:true,anticipatePin:1,
-        onUpdate:function(self){
-          gsap.set(".hero-bottom",{pointerEvents:self.progress>0.86?"auto":"none"});
-        }}
+    var seq = gsap.timeline({scrollTrigger:{trigger:".hero",start:"top 85%",once:true}});
+    seq.to(type,{p:1,duration:2.4,ease:"none",onUpdate:function(){renderType(type.p);}},.2);
+    var details = [".hero-meta",".hero h1",".cv-link",".hero-role",".hero-side p",".hero-clock",".hero-side .btn"];
+    details.forEach(function(sel){ gsap.set(sel,{opacity:0,y:34}); });
+    var reveal = gsap.timeline({defaults:{ease:"power3.out"},
+      scrollTrigger:{trigger:".hero",start:"top 85%",once:true}});
+    var t = 0;
+    details.forEach(function(sel){
+      reveal.to(sel,{opacity:1,y:0,duration:.4,stagger:.1},t);
+      t += (sel === ".cv-link" ? .55 : .32);
     });
-    seq.to(type,{p:1,duration:1,ease:"none",onUpdate:function(){renderType(type.p);}},0)
-       .to(".hero-bubble",{opacity:0,y:-46,scale:.96,duration:.24,ease:"power2.in"},1.0)
-       .to(".char-stage",{x:dir*(mobile?27:33)+"vw",yPercent:mobile?0:0,scale:mobile?0.82:0.95,duration:.8},1.02)
-       .to("#charHeroImg",{opacity:0,duration:.45},1.25)
-       .to("#charFullImg",{opacity:1,duration:.45},1.25)
-       .to(".hero-ghost",{xPercent:dir*6,duration:.8},1.02)
-       .to(".hero-bottom",{opacity:1,y:0,duration:.5,ease:"power3.out"},1.58)
-       .fromTo(".hero h1 .line>span",{yPercent:115},{yPercent:0,duration:.5,stagger:.1,ease:"power4.out"},1.58)
-       .fromTo("[data-hero]",{y:34,opacity:0},{y:0,opacity:1,duration:.45,stagger:.1,ease:"power3.out"},1.66)
-       .to({},{duration:.25});
   })();
 
   /* about bubble types with scroll, like the hero */
@@ -1761,7 +1758,7 @@ if (window.gsap){
     }
     render();
     gsap.to(type,{p:1,ease:"none",onUpdate:render,
-      scrollTrigger:window.innerWidth<760?{trigger:".about",start:"top 80%",end:"top 25%",scrub:0.5}:{trigger:".about",start:"top top",end:"+=120%",scrub:0.5,pin:true,anticipatePin:1}});
+      scrollTrigger:{trigger:".about",start:"top 80%",end:"top 20%",scrub:0.5}});
   })();
   (function(){
     var el = document.getElementById("workBubble");
@@ -1778,7 +1775,7 @@ if (window.gsap){
     }
     render();
     gsap.to(type,{p:1,ease:"none",onUpdate:render,
-      scrollTrigger:window.innerWidth<760?{trigger:".work",start:"top 80%",end:"top 25%",scrub:0.5}:{trigger:".work",start:"top top",end:"+=110%",scrub:0.5,pin:true,anticipatePin:1}});
+      scrollTrigger:{trigger:".work",start:"top 80%",end:"top 20%",scrub:0.5}});
   })();
 
   /* section reveals */
