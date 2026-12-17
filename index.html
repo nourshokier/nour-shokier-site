@@ -672,6 +672,11 @@ body.cursor-off #cursor{display:none!important}
 .stars-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .has-stars{overflow:hidden}
 .has-stars>*:not(.stars-canvas):not(.hero-ghost):not(.char-stage):not(.hero-bubble):not(.scroll-hint){position:relative;z-index:1}
+
+/* dotted animated name (footer) */
+.giant{transform:rotate(-2deg)!important}
+.giant:hover{transform:rotate(-2deg)!important}
+.giant canvas{display:block;width:100%;height:auto;cursor:crosshair}
 </style>
 </head>
 <body>
@@ -847,7 +852,7 @@ body.cursor-off #cursor{display:none!important}
       </div>
     </div>
   </div>
-  <div class="giant" id="giant" data-i18n="giant">Nour Shokier</div>
+  <div class="giant" id="giant" role="img" aria-label="Nour Shokier"></div>
   <div class="foot-bar">
     <span>© <span id="year"></span> <span data-i18n="rights">Nour Shokier. All rights reserved.</span></span>
     <button class="to-top" id="toTop"><span data-i18n="backTop">Back to top</span> ↑</button>
@@ -2633,6 +2638,78 @@ if (adminRoute()) openAdmin();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* ---------- footer name made of animated dots ---------- */
+(function(){
+  var box=document.getElementById('giant'); if(!box) return;
+  var cv=document.createElement('canvas'); box.appendChild(cv);
+  var ctx=cv.getContext('2d');
+  var dots=[], W=0,H=0, mouse={x:-9999,y:-9999}, visible=false;
+  var DPR=Math.min(window.devicePixelRatio||1,1.5);
+  function build(){
+    var rtl=document.documentElement.dir==='rtl';
+    var text=rtl?'نور شقير':'Nour Shokier';
+    box.setAttribute('aria-label',text);
+    W=box.clientWidth||800;
+    H=Math.round(W*(rtl?0.26:0.30));
+    cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+    var off=document.createElement('canvas'); off.width=W; off.height=H;
+    var o=off.getContext('2d');
+    var size=H*1.05;
+    o.font=(rtl?'900 ':'700 ')+size+'px '+(rtl?'"Cairo",sans-serif':'"Caveat",cursive');
+    var tw=o.measureText(text).width;
+    size=size*(W*0.99/tw);
+    o.font=(rtl?'900 ':'700 ')+size+'px '+(rtl?'"Cairo",sans-serif':'"Caveat",cursive');
+    o.textAlign='center'; o.textBaseline='middle';
+    o.fillStyle='#fff'; o.fillText(text,W/2,H/2+size*0.04);
+    var data=o.getImageData(0,0,W,H).data;
+    var gap=W<600?4.5:6;
+    dots=[];
+    for(var y=gap/2;y<H;y+=gap) for(var x=gap/2;x<W;x+=gap){
+      var a=data[((y|0)*W+(x|0))*4+3];
+      if(a>120) dots.push({x:x,y:y,ox:x,oy:y,vx:0,vy:0,ph:Math.random()*6.28});
+    }
+  }
+  function frame(now){
+    if(visible){
+      var t=now/1000;
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<dots.length;i++){
+        var d=dots[i];
+        var dx=d.x-mouse.x, dy=d.y-mouse.y, dist=Math.hypot(dx,dy);
+        if(dist<95 && dist>0.1){
+          var f=(95-dist)/95*2.6;
+          d.vx+=dx/dist*f; d.vy+=dy/dist*f;
+        }
+        d.vx+=(d.ox-d.x)*0.045; d.vy+=(d.oy-d.y)*0.045;
+        d.vx*=0.82; d.vy*=0.82; d.x+=d.vx; d.y+=d.vy;
+        var wave=Math.sin(d.ox*0.018+t*2.2+d.ph*0.3)*1.1;
+        var near=dist<95?(95-dist)/95:0;
+        var r=(W<600?1.5:2.1)*(1+near*0.9)+Math.sin(t*2+d.ph)*0.25;
+        ctx.beginPath();
+        ctx.arc(d.x,d.y+wave,Math.max(.6,r),0,6.283);
+        ctx.fillStyle=near>0.25?'rgba(186,230,253,'+(0.75+near*0.25)+')':'rgba(56,189,248,0.92)';
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  box.addEventListener('pointermove',function(e){
+    var r=cv.getBoundingClientRect();
+    mouse.x=(e.clientX-r.left)*(W/r.width);
+    mouse.y=(e.clientY-r.top)*(H/r.height);
+  });
+  box.addEventListener('pointerleave',function(){mouse.x=-9999;mouse.y=-9999;});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{rootMargin:'60px'}).observe(box);
+  } else visible=true;
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,200);});
+  new MutationObserver(function(){build();}).observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  build(); requestAnimationFrame(frame);
 })();
 </script>
 </body>
