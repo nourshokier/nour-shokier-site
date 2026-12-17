@@ -221,7 +221,7 @@ html.js .bubble.bubble-in{opacity:1;transform:scale(1) rotate(0);pointer-events:
 .svc-head{display:flex;align-items:flex-end;gap:clamp(24px,4vw,64px);flex-wrap:wrap}
 .num-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .foot-guide{margin-top:44px}
-.hero-bubble{position:absolute;z-index:4;left:49vw;top:18%;margin-bottom:0;width:min(440px,30vw);max-width:440px}
+.hero-bubble{position:absolute;z-index:4;left:52vw;top:19%;margin-bottom:0;width:min(430px,29vw);max-width:430px}
 .hero-bubble::after{bottom:auto;top:52%}
 .hero-bottom{position:relative;z-index:3;margin-top:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end;padding:0 var(--pad) clamp(28px,4.5vh,52px)}
 .hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:20px;font-size:15px}
@@ -407,7 +407,7 @@ footer h2{font-size:clamp(44px,5.8vw,96px);max-width:11ch;margin-bottom:38px}
 [dir="rtl"] .display{font-family:var(--font-display-ar);font-weight:900;letter-spacing:0;text-transform:none;line-height:1.12}
 [dir="rtl"] .eyebrow,[dir="rtl"] .btn,[dir="rtl"] .slot-note,[dir="rtl"] .nav-links,[dir="rtl"] .hero-role,[dir="rtl"] .cv-link,[dir="rtl"] .cv-pill,[dir="rtl"] .cv-bar a{letter-spacing:.02em}
 [dir="rtl"] .bubble{font-family:var(--font-body-ar);font-size:20px;font-weight:700;line-height:1.55}
-[dir="rtl"] .hero-bubble{left:auto;right:49vw}
+[dir="rtl"] .hero-bubble{left:auto;right:52vw}
 [dir="rtl"] .bubble::after{right:auto;left:-9px}
 [dir="rtl"] .guide.flip .bubble::after{left:auto;right:-9px}
 [dir="rtl"] .hero-bubble::after{right:auto;left:-9px}
@@ -1746,8 +1746,8 @@ if (window.gsap){
     gsap.set("#charHeroImg",{opacity:0});
     gsap.set("#charFullImg",{opacity:1});
     gsap.set(".hero-bubble", rtl
-      ? {opacity:1,right:"49vw",left:"auto",top:"18%",width:"min(440px,30vw)",maxWidth:440,fontSize:29}
-      : {opacity:1,left:"49vw",right:"auto",top:"18%",width:"min(440px,30vw)",maxWidth:440,fontSize:29});
+      ? {opacity:1,right:"52vw",left:"auto",top:"19%",width:"min(430px,29vw)",maxWidth:430,fontSize:29}
+      : {opacity:1,left:"52vw",right:"auto",top:"19%",width:"min(430px,29vw)",maxWidth:430,fontSize:29});
     gsap.set(".hero-bottom",{width:"min(920px,63vw)",gridTemplateColumns:"1fr",gap:"18px",opacity:1,y:0,pointerEvents:"auto"});
     var type = {p:0};
     var seq = gsap.timeline({scrollTrigger:{trigger:".hero",start:"top 85%",once:true}});
