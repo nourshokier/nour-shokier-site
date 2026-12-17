@@ -205,7 +205,7 @@ nav .btn{padding:13px 18px}
 .guide.sm .bubble{margin-bottom:118px}
 .bubble::after{content:"";position:absolute;bottom:26px;right:-9px;width:20px;height:20px;background:var(--bubble-bg);transform:rotate(45deg);border-radius:4px}
 .guide.flip .bubble::after{right:auto;left:-9px}
-.hero-bubble::after{right:auto;left:-9px}
+.hero-bubble::after{left:auto;right:-9px}
 .bubble .caret{display:inline-block;width:2px;height:.85em;background:var(--red);margin-inline-start:2px;margin-inline-end:-4px;vertical-align:-.08em;opacity:0}
 .bubble.typing .caret{opacity:1;animation:blink .7s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -221,8 +221,8 @@ html.js .bubble.bubble-in{opacity:1;transform:scale(1) rotate(0);pointer-events:
 .svc-head{display:flex;align-items:flex-end;gap:clamp(24px,4vw,64px);flex-wrap:wrap}
 .num-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .foot-guide{margin-top:44px}
-.hero-bubble{position:absolute;z-index:4;left:calc(50% + clamp(70px,9vw,150px));top:17%;margin-bottom:0;max-width:320px}
-.hero-bubble::after{bottom:auto;top:34px}
+.hero-bubble{position:absolute;z-index:4;left:49vw;top:18%;margin-bottom:0;width:min(440px,30vw);max-width:440px}
+.hero-bubble::after{bottom:auto;top:52%}
 .hero-bottom{position:relative;z-index:3;margin-top:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end;padding:0 var(--pad) clamp(28px,4.5vh,52px)}
 .hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:20px;font-size:15px}
 .hero h1{font-size:clamp(72px,10.2vw,188px);line-height:.94}
@@ -407,10 +407,10 @@ footer h2{font-size:clamp(44px,5.8vw,96px);max-width:11ch;margin-bottom:38px}
 [dir="rtl"] .display{font-family:var(--font-display-ar);font-weight:900;letter-spacing:0;text-transform:none;line-height:1.12}
 [dir="rtl"] .eyebrow,[dir="rtl"] .btn,[dir="rtl"] .slot-note,[dir="rtl"] .nav-links,[dir="rtl"] .hero-role,[dir="rtl"] .cv-link,[dir="rtl"] .cv-pill,[dir="rtl"] .cv-bar a{letter-spacing:.02em}
 [dir="rtl"] .bubble{font-family:var(--font-body-ar);font-size:20px;font-weight:700;line-height:1.55}
-[dir="rtl"] .hero-bubble{left:auto;right:calc(50% + clamp(70px,9vw,150px))}
+[dir="rtl"] .hero-bubble{left:auto;right:49vw}
 [dir="rtl"] .bubble::after{right:auto;left:-9px}
 [dir="rtl"] .guide.flip .bubble::after{left:auto;right:-9px}
-[dir="rtl"] .hero-bubble::after{left:auto;right:-9px}
+[dir="rtl"] .hero-bubble::after{right:auto;left:-9px}
 [dir="rtl"] .scroll-hint{right:auto;left:var(--pad)}
 [dir="rtl"] .svc:hover h3{transform:translateX(-14px)}
 [dir="rtl"] .foot-cols a:hover{transform:translateX(-5px)}
@@ -1745,7 +1745,9 @@ if (window.gsap){
     gsap.set(".char-stage",{x:dir*33+"vw",yPercent:0,scale:.95,transformOrigin:"50% 100%"});
     gsap.set("#charHeroImg",{opacity:0});
     gsap.set("#charFullImg",{opacity:1});
-    gsap.set(".hero-bubble",{opacity:1,left:"45vw",top:"13%",width:"min(480px,34vw)",maxWidth:480,fontSize:29});
+    gsap.set(".hero-bubble", rtl
+      ? {opacity:1,right:"49vw",left:"auto",top:"18%",width:"min(440px,30vw)",maxWidth:440,fontSize:29}
+      : {opacity:1,left:"49vw",right:"auto",top:"18%",width:"min(440px,30vw)",maxWidth:440,fontSize:29});
     gsap.set(".hero-bottom",{width:"min(920px,63vw)",gridTemplateColumns:"1fr",gap:"18px",opacity:1,y:0,pointerEvents:"auto"});
     var type = {p:0};
     var seq = gsap.timeline({scrollTrigger:{trigger:".hero",start:"top 85%",once:true}});
